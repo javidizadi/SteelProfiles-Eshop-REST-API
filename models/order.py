@@ -1,0 +1,13 @@
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, Numeric, func
+from sqlalchemy.orm import relationship
+from database.db import TableBase
+
+
+class Order(TableBase):
+    __tablename__ = 'orders'
+    id = Column(Integer, nullable=False, primary_key=True)
+    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+    created_at = Column(DateTime, nullable=False, server_default=func.now())
+    updated_at = Column(DateTime, nullable=False, server_default=func.now())
+    total_price_rial = Column(Numeric(10, 2), nullable=True)
+    order_items = relationship("OrderItem")
