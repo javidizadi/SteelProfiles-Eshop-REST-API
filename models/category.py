@@ -9,4 +9,4 @@ class Category(TableBase):
     name = Column(String(100), nullable=False)
     is_active = Column(Boolean, nullable=False, server_default='true')
 
-    sub_categories = relationship("SubCategorie")
+    sub_categories = relationship("SubCategory")

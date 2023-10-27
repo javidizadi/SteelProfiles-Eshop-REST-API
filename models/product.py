@@ -12,5 +12,4 @@ class Product(TableBase):
         'sub_categories.id'), nullable=False)
     provider_id = Column(Integer, ForeignKey('providers.id'), nullable=False)
 
-    sub_category = relationship("SubCategory", back_populates="products")
     provider = relationship("Provider", back_populates="products")
