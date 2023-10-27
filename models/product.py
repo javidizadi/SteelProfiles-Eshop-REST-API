@@ -8,8 +8,9 @@ class Product(TableBase):
     id = Column(Integer, nullable=False, primary_key=True, index=True)
     description = Column(String(600), nullable=True)
     price_rial = Column(NUMERIC(10, 2))
-    category_id = Column(Integer, ForeignKey('categories.id'), nullable=False)
+    sub_category_id = Column(Integer, ForeignKey(
+        'sub_categories.id'), nullable=False)
     provider_id = Column(Integer, ForeignKey('providers.id'), nullable=False)
 
-    category = relationship("Category", back_populates="products")
+    sub_category = relationship("SubCategory", back_populates="products")
     provider = relationship("Provider", back_populates="products")
