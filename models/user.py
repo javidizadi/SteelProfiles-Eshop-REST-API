@@ -26,5 +26,6 @@ class User(TableBase):
     token_sub = Column(UUID(as_uuid=False), nullable=False,
                        server_default=func.gen_random_uuid())
     is_active = Column(Boolean, nullable=False, server_default='true')
+    is_deleted = Column(Boolean, nullable=False, server_default='false')
     role = Column(Enum(Roles), nullable=False,
                   server_default='User')
