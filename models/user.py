@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, DateTime, Boolean, Enum, func
+from sqlalchemy.orm import relationship
 from sqlalchemy.dialects.postgresql import UUID
 
 import enum
@@ -29,3 +30,5 @@ class User(TableBase):
     is_deleted = Column(Boolean, nullable=False, server_default='false')
     role = Column(Enum(Roles), nullable=False,
                   server_default='User')
+
+    orders = relationship("Order")
