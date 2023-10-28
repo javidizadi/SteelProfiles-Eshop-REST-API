@@ -33,3 +33,4 @@ class User(TableBase):
 
     orders = relationship("Order")
     custom_orders = relationship("CustomOrder")
+    addresses = relationship("ShipmentAddress")

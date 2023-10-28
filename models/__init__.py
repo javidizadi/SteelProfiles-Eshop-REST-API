@@ -9,3 +9,4 @@ from .order import Order  # noqa
 from .attachment import Attachment  # noqa
 from .custom_order import CustomOrder  # noqa
 from .custom_order_item import CustomOrderItem, ProductShape  # noqa
+from .shipment_address import ShipmentAddress  # noqa
