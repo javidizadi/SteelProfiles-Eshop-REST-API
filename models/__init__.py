@@ -6,3 +6,6 @@ from .profil_specification import ProfilSpec  # noqa
 from .sub_category import SubCategory  # noqa
 from .order_item import OrderItem  # noqa
 from .order import Order  # noqa
+from .attachment import Attachment  # noqa
+from .custom_order import CustomOrder  # noqa
+from .custom_order_item import CustomOrderItem, ProductShape  # noqa

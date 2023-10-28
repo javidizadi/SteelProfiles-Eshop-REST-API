@@ -32,3 +32,4 @@ class User(TableBase):
                   server_default='User')
 
     orders = relationship("Order")
+    custom_orders = relationship("CustomOrder")
