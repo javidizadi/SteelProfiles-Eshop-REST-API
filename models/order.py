@@ -18,6 +18,6 @@ class Order(TableBase):
     description = Column(String(1023), nullable=True)
     created_at = Column(DateTime, nullable=False, server_default=func.now())
     updated_at = Column(DateTime, nullable=False, server_default=func.now())
-    total_price_rial = Column(Numeric(10, 2), nullable=True)
+    total_price_rial = Column(Numeric(20, 2), nullable=True)
     order_status = Column(Enum(Order_Status), nullable=False)
     order_items = relationship("OrderItem")

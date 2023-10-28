@@ -10,4 +10,4 @@ class OrderItem(TableBase):
     by_length = Column(Boolean, server_default='false', nullable=False)
     length_m = Column(NUMERIC(6, 2), nullable=True)
     quantity = Column(Integer, nullable=True)
-    price_rial = Column(NUMERIC(10, 2), nullable=False)
+    price_rial = Column(NUMERIC(20, 2), nullable=False)
