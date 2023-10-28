@@ -1,6 +1,14 @@
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, Numeric, String, func
+from sqlalchemy import Column, DateTime, Enum, ForeignKey, Integer, Numeric, String, func
 from sqlalchemy.orm import relationship
+import enum
+
 from database.db import TableBase
+
+
+class Order_Status(enum.Enum):
+    Delivered = 'delivered'
+    Pending = 'pending'
+    Canceled = 'canceled'
 
 
 class Order(TableBase):
@@ -11,4 +19,5 @@ class Order(TableBase):
     created_at = Column(DateTime, nullable=False, server_default=func.now())
     updated_at = Column(DateTime, nullable=False, server_default=func.now())
     total_price_rial = Column(Numeric(10, 2), nullable=True)
+    order_status = Column(Enum(Order_Status), nullable=False)
     order_items = relationship("OrderItem")

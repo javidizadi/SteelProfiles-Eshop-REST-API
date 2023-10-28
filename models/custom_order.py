@@ -1,6 +1,8 @@
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Table, func
+from sqlalchemy import Column, DateTime, Enum, ForeignKey, Integer, String, Table, func
 from sqlalchemy.orm import relationship
 from database.db import TableBase
+
+from .order import Order_Status
 
 attachment_CustomOrder = Table(
     'attach_custom_order',
@@ -17,6 +19,7 @@ class CustomOrder(TableBase):
     description = Column(String(6000), nullable=True)
     created_at = Column(DateTime, nullable=False, server_default=func.now())
     updated_at = Column(DateTime, nullable=False, server_default=func.now())
+    order_status = Column(Enum(Order_Status), nullable=False)
 
     items = relationship('CustomOrderItem')
     attachments = relationship('Attachment', secondary='attach_custom_order')
