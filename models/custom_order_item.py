@@ -18,3 +18,4 @@ class CustomOrderItem(TableBase):
     diameter_cm = Column(NUMERIC(10, 2))
     tickness_mm = Column(NUMERIC(5, 2), nullable=False)
     quantity = Column(Integer, nullable=False)
+    price_rial = Column(NUMERIC(20, 2), nullable=True)
