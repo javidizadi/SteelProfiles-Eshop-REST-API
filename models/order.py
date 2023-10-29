@@ -21,3 +21,4 @@ class Order(TableBase):
     total_price_rial = Column(Numeric(20, 2), nullable=True)
     order_status = Column(Enum(Order_Status), nullable=False)
     order_items = relationship("OrderItem")
+    payments = relationship("Payment")
