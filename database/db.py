@@ -1,13 +1,13 @@
 from sqlalchemy.ext.declarative import declarative_base
-from decouple import Config
+from decouple import config
 from databases import Database
 
 _database_url = f"postgresql+asyncpg://\
-{Config('DB_USERNAME')}:\
-{Config('DB_PASSWORD')}@\
-{Config('DB_IP')}:\
-{Config('DB_PORT')}/\
-{Config('DB_NAME')}"
+{config('DB_USERNAME')}:\
+{config('DB_PASSWORD')}@\
+{config('DB_IP')}:\
+{config('DB_PORT')}/\
+{config('DB_NAME')}"
 
 db = Database(_database_url)
 
