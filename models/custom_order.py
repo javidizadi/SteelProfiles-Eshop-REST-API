@@ -1,4 +1,4 @@
-from sqlalchemy import NUMERIC, Column, DateTime, Enum, ForeignKey, Integer, String, Table, Text, func
+from sqlalchemy import NUMERIC, Column, DateTime, Enum, ForeignKey, Integer, Table, Text, func
 from sqlalchemy.orm import relationship
 from database.db import TableBase
 
