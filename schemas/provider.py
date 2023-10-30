@@ -1,5 +1,5 @@
 from typing import Annotated
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PositiveInt
 
 
 class ProviderBase(BaseModel):
@@ -10,7 +10,7 @@ class ProviderBase(BaseModel):
 
 
 class Provider(ProviderBase):
-    id: int
+    id: PositiveInt
 
 
 class ProviderCreate(ProviderBase):

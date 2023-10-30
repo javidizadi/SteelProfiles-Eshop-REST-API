@@ -1,5 +1,5 @@
 from datetime import datetime
-from pydantic import EmailStr, BaseModel, Field
+from pydantic import EmailStr, BaseModel, Field, PositiveInt
 from typing import Annotated
 
 from models.user import Roles
@@ -22,7 +22,7 @@ class UserLogin(UserBase):
 
 
 class User(UserBase):
-    id: int
+    id: PositiveInt
     email: Annotated[EmailStr | None, Field(max_length=100)] = None
     first_name: Annotated[str, Field(max_length=100)]
     last_name: Annotated[str, Field(max_length=100)]

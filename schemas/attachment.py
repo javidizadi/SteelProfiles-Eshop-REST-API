@@ -1,6 +1,6 @@
 from datetime import datetime
 from uuid import UUID
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PositiveInt
 from typing import Annotated
 
 
@@ -18,5 +18,5 @@ class AttachmentCreate(AttachmentBase):
 
 
 class Attachment(AttachmentBase):
-    id: int
+    id: PositiveInt
     created_at: datetime
