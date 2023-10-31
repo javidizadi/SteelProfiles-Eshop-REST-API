@@ -19,6 +19,3 @@ class ProductUpdate(ProductBase):
 
 class Product(ProductBase):
     id: PositiveInt
-
-    class Config:
-        orm_mode = True

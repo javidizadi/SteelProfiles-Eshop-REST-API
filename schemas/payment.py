@@ -32,6 +32,3 @@ class Payment(PaymentBase):
     id: PositiveInt
     created_at: datetime
     updated_at: datetime
-
-    class Config:
-        orm_mode = True

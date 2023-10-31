@@ -17,6 +17,3 @@ class OrderItemUpdate(OrderItemBase):
 
 class OrderItem(OrderItemBase):
     id: PositiveInt
-
-    class Config:
-        orm_mode = True

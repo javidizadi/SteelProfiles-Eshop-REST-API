@@ -22,6 +22,3 @@ class ShipmentAddress(ShipmentAddressBase):
     id: PositiveInt
     created_at: datetime
     updated_at: datetime
-
-    class Config:
-        orm_mode = True

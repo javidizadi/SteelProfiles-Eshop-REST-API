@@ -7,7 +7,6 @@ from .sub_category import SubCategory
 class CategoryBase(BaseModel):
     name: Annotated[str, Field(max_length=100)]
     is_active: bool
-    sub_categories: List[SubCategory]
 
 
 class CategoryCreate(CategoryBase):
@@ -20,6 +19,3 @@ class CategoryUpdate(CategoryBase):
 
 class Category(CategoryBase):
     id: PositiveInt
-
-    class Config:
-        orm_mode = True

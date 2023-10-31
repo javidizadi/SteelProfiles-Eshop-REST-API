@@ -16,7 +16,6 @@ class CustomOrderBase(BaseModel):
     description: str | None = None
     order_status: CustomOrderStatusEnum
     price_rial: Annotated[float, Field(ge=0)]
-    order_items = List[CustomOrderItem]
 
 
 class CustomOrderCreate(CustomOrderBase):
@@ -31,6 +30,3 @@ class CustomOrder(CustomOrderBase):
     id: PositiveInt
     created_at: datetime
     updated_at: datetime
-
-    class Config:
-        orm_mode = True

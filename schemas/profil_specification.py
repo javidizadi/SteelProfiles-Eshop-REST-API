@@ -21,6 +21,3 @@ class ProfileSpecificationUpdate(ProfileSpecificationBase):
 
 class ProfileSpecification(ProfileSpecificationBase):
     id: PositiveInt
-
-    class Config:
-        orm_mode = True

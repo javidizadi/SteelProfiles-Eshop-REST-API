@@ -11,13 +11,10 @@ from .order import Order
 class UserBase(BaseModel):
     phone: Annotated[str, Field(pattern=r"^09\d{9}$")]
 
-    class Config:
-        orm_mode = True
-
 
 class UserCreate(UserBase):
-    password: Annotated[str, Field(
-        pattern=r"^(?=.*[A-Z].*[A-Z])(?=.*[!@#$&*])\(?=.*[0-9].*[0-9])(?=.*[a-z].*[a-z].*[a-z]).{8}$")]
+    password: Annotated[str, Field()]
+    # pattern=r"^(?=.*[A-Z].*[A-Z])(?=.*[!@#$&*])\(?=.*[0-9].*[0-9])(?=.*[a-z].*[a-z].*[a-z]).{8}$")]
 
 
 class UserLogin(UserBase):
@@ -31,9 +28,6 @@ class User(UserBase):
     last_name: Annotated[str, Field(max_length=100)]
     is_active: bool
     is_deleted: bool
-    orders: List[Order]
-    custom_orders: List[CustomOrder]
-    addresses = List[ShipmentAddress]
     created_at: datetime
     updated_at: datetime
     token_sub: str

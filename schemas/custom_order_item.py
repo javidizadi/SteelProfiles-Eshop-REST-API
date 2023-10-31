@@ -29,6 +29,3 @@ class CustomOrderItemUpdate(CustomOrderItemBase):
 
 class CustomOrderItem(CustomOrderItemBase):
     id: PositiveInt
-
-    class Config:
-        orm_mode = True
