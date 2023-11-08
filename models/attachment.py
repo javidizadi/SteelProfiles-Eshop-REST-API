@@ -1,11 +1,14 @@
-from sqlalchemy import Column, DateTime, Integer, String, func
+from sqlalchemy import DateTime, Integer, String, func
 from sqlalchemy.dialects.postgresql import UUID
-from database.db import TableBase
+from sqlalchemy.orm import Mapped, mapped_column
+
+from database.base_class import Base
 
 
-class Attachment(TableBase):
-    __tablename__ = 'attachments'
-    id = Column(Integer, nullable=False, primary_key=True)
-    file_name = Column(String(200), nullable=False)
-    file_id = Column(UUID, nullable=False)
-    created_at = Column(DateTime, nullable=False, server_default=func.now())
+class Attachment(Base):
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    file_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    file_id: Mapped[str] = mapped_column(UUID, nullable=False)
+    created_at: Mapped[DateTime] = mapped_column(
+        DateTime, nullable=False, server_default=func.now()
+    )
