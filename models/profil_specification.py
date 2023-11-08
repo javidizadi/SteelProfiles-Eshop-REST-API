@@ -1,5 +1,4 @@
 from sqlalchemy import NUMERIC, Column, ForeignKey, Integer
-from sqlalchemy.orm import relationship
 from database.db import TableBase
 
 
@@ -12,5 +11,3 @@ class ProfilSpec(TableBase):
     width_cm = Column(NUMERIC(5, 2), nullable=False)
     branch_length_m = Column(NUMERIC(5, 2), nullable=False)
     branch_mass_kg = Column(NUMERIC(5, 2), nullable=False)
-
-    product = relationship('Product', back_populates='profil_specifications')
