@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 from sqlalchemy import NUMERIC, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -11,8 +11,8 @@ if TYPE_CHECKING:
 
 class Product(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
-    description: Mapped[str] = mapped_column(String(600))
-    price_rial: Mapped[float] = mapped_column(NUMERIC(20, 2))
+    description: Mapped[Optional[str]] = mapped_column(String(600))
+    price_rial: Mapped[Optional[float]] = mapped_column(NUMERIC(20, 2))
     sub_category_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("sub_category.id"), nullable=False
     )
