@@ -1,24 +1,40 @@
-from sqlalchemy import Column, DateTime, Enum, ForeignKey, Integer, Numeric, String, func
-from sqlalchemy.orm import relationship
 import enum
+from typing import TYPE_CHECKING, List, Optional
 
-from database.db import TableBase
+from sqlalchemy import (DateTime, Enum, FetchedValue, ForeignKey, Integer,
+                        Numeric, String, func)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from database.base_class import Base
+
+if TYPE_CHECKING:
+    from .order_item import OrderItem
+    from .payment import Payment
+    from .user import User
 
 
 class Order_Status(enum.Enum):
-    Delivered = 'delivered'
-    Pending = 'pending'
-    Canceled = 'canceled'
+    Delivered = "delivered"
+    Pending = "pending"
+    Canceled = "canceled"
 
 
-class Order(TableBase):
-    __tablename__ = 'orders'
-    id = Column(Integer, nullable=False, primary_key=True)
-    user_id = Column(Integer, ForeignKey('users.id'), nullable=False)
-    description = Column(String(1023), nullable=True)
-    created_at = Column(DateTime, nullable=False, server_default=func.now())
-    updated_at = Column(DateTime, nullable=False, server_default=func.now())
-    total_price_rial = Column(Numeric(20, 2), nullable=True)
-    order_status = Column(Enum(Order_Status), nullable=False)
-    order_items = relationship("OrderItem")
-    payments = relationship("Payment")
+class Order(Base):
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("user.id"), nullable=False)
+    description: Mapped[Optional[str]] = mapped_column(String(1023))
+    created_at: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
+    updated_at: Mapped[DateTime] = mapped_column(
+        DateTime(),
+        onupdate=func.now(),
+        server_default=FetchedValue(),
+        server_onupdate=FetchedValue(),
+    )
+    total_price_rial: Mapped[Optional[float]] = mapped_column(Numeric(20, 2))
+    order_status: Mapped["Order_Status"] = mapped_column(
+        Enum(Order_Status), nullable=False
+    )
+
+    payments: Mapped[List["Payment"]] = relationship(back_populates="order")
+    order_items: Mapped[List["OrderItem"]] = relationship(back_populates="order")
+    user: Mapped["User"] = relationship(back_populates="orders")
