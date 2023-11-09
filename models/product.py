@@ -1,15 +1,23 @@
-from sqlalchemy import Column, NUMERIC, ForeignKey, Integer, String
-from sqlalchemy.orm import relationship
-from database.db import TableBase
+from typing import TYPE_CHECKING
+
+from sqlalchemy import NUMERIC, ForeignKey, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from database.base_class import Base
+
+if TYPE_CHECKING:
+    from models.provider import Provider
 
 
-class Product(TableBase):
-    __tablename__ = 'products'
-    id = Column(Integer, nullable=False, primary_key=True, index=True)
-    description = Column(String(600), nullable=True)
-    price_rial = Column(NUMERIC(20, 2))
-    sub_category_id = Column(Integer, ForeignKey(
-        'sub_categories.id'), nullable=False)
-    provider_id = Column(Integer, ForeignKey('providers.id'), nullable=False)
+class Product(Base):
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    description: Mapped[str] = mapped_column(String(600))
+    price_rial: Mapped[float] = mapped_column(NUMERIC(20, 2))
+    sub_category_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("sub_category.id"), nullable=False
+    )
+    provider_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("provider.id"), nullable=False
+    )
 
-    provider = relationship("Provider", back_populates="products")
+    provider: Mapped["Provider"] = relationship(back_populates="products")
