@@ -20,15 +20,21 @@ class Payment_Status(EnumBase):
 
 class Payment(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), nullable=False)
-    authority_id: Mapped[str] = mapped_column(UUID(as_uuid=False), nullable=False)
+    order_id: Mapped[int] = mapped_column(
+        ForeignKey("orders.id"), nullable=False
+    )
+    authority_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), nullable=False
+    )
     amount_toman: Mapped[float] = mapped_column(NUMERIC(20, 2), nullable=False)
     ref_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     status_code: Mapped[int] = mapped_column(Integer, nullable=False)
     payment_status: Mapped[Payment_Status] = mapped_column(
         Enum(Payment_Status), server_default="Pending"
     )
-    created_at: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
+    created_at: Mapped[DateTime] = mapped_column(
+        DateTime, server_default=func.now()
+    )
     updated_at: Mapped[DateTime] = mapped_column(
         DateTime,
         onupdate=func.now(),

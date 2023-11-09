@@ -21,9 +21,13 @@ class Order_Status(enum.Enum):
 
 class Order(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("user.id"), nullable=False)
+    user_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("user.id"), nullable=False
+    )
     description: Mapped[Optional[str]] = mapped_column(String(1023))
-    created_at: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
+    created_at: Mapped[DateTime] = mapped_column(
+        DateTime, server_default=func.now()
+    )
     updated_at: Mapped[DateTime] = mapped_column(
         DateTime(),
         onupdate=func.now(),
@@ -36,5 +40,7 @@ class Order(Base):
     )
 
     payments: Mapped[List["Payment"]] = relationship(back_populates="order")
-    order_items: Mapped[List["OrderItem"]] = relationship(back_populates="order")
+    order_items: Mapped[List["OrderItem"]] = relationship(
+        back_populates="order"
+    )
     user: Mapped["User"] = relationship(back_populates="orders")

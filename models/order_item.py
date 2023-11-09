@@ -12,9 +12,13 @@ if TYPE_CHECKING:
 class OrderItem(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("order.id"))
-    product_id: Mapped[int] = mapped_column(ForeignKey("product.id"), nullable=False)
+    product_id: Mapped[int] = mapped_column(
+        ForeignKey("product.id"), nullable=False
+    )
     by_length: Mapped[bool] = mapped_column(Boolean, server_default="false")
-    length_m: Mapped[Optional[float]] = mapped_column(NUMERIC(6, 2), nullable=True)
+    length_m: Mapped[Optional[float]] = mapped_column(
+        NUMERIC(6, 2), nullable=True
+    )
     quantity: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     price_rial: Mapped[float] = mapped_column(NUMERIC(20, 2), nullable=False)
 
