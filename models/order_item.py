@@ -1,13 +1,21 @@
-from database.db import TableBase
-from sqlalchemy import NUMERIC, Boolean, Column, ForeignKey, Integer
+from typing import TYPE_CHECKING, Optional
+
+from sqlalchemy import NUMERIC, Boolean, ForeignKey, Integer
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from database.base_class import Base
+
+if TYPE_CHECKING:
+    from .order import Order
 
 
-class OrderItem(TableBase):
-    __tablename__ = 'order_items'
-    id = Column(Integer, nullable=False, primary_key=True)
-    order_id = Column(Integer, ForeignKey('orders.id'))
-    product_id = Column(Integer, ForeignKey('products.id'), nullable=False)
-    by_length = Column(Boolean, server_default='false', nullable=False)
-    length_m = Column(NUMERIC(6, 2), nullable=True)
-    quantity = Column(Integer, nullable=True)
-    price_rial = Column(NUMERIC(20, 2), nullable=False)
+class OrderItem(Base):
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    order_id: Mapped[int] = mapped_column(ForeignKey("order.id"))
+    product_id: Mapped[int] = mapped_column(ForeignKey("product.id"), nullable=False)
+    by_length: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    length_m: Mapped[Optional[float]] = mapped_column(NUMERIC(6, 2), nullable=True)
+    quantity: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    price_rial: Mapped[float] = mapped_column(NUMERIC(20, 2), nullable=False)
+
+    order: Mapped["Order"] = relationship(back_populates="order_items")
