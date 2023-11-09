@@ -6,11 +6,13 @@ from sqlalchemy import (NUMERIC, DateTime, Enum, FetchedValue, ForeignKey,
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
+from models.shipment_address import ShipmentAddress
 
 if TYPE_CHECKING:
     from .attachment import Attachment
     from .custom_order_item import CustomOrderItem
     from .order import Order_Status
+    from .user import User
 
 
 class Attachment_CustomOrder(Base):
@@ -25,6 +27,7 @@ class Attachment_CustomOrder(Base):
 class CustomOrder(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
+    address_id: Mapped[int] = mapped_column(ForeignKey("shipmentaddress.id"))
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now()
@@ -48,3 +51,5 @@ class CustomOrder(Base):
     attachments: Mapped[Optional[List["Attachment"]]] = relationship(
         secondary="Attachment_CustomOrder"
     )
+    user: Mapped["User"] = relationship(back_populates="custom_orders")
+    address: Mapped["ShipmentAddress"] = relationship()
