@@ -1,3 +1,4 @@
+from datetime import datetime
 from enum import Enum as EnumBase
 from typing import TYPE_CHECKING, Optional
 
@@ -21,7 +22,7 @@ class Payment_Status(EnumBase):
 class Payment(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     order_id: Mapped[int] = mapped_column(
-        ForeignKey("orders.id"), nullable=False
+        ForeignKey("order.id"), nullable=False
     )
     authority_id: Mapped[str] = mapped_column(
         UUID(as_uuid=False), nullable=False
@@ -32,10 +33,10 @@ class Payment(Base):
     payment_status: Mapped[Payment_Status] = mapped_column(
         Enum(Payment_Status), server_default="Pending"
     )
-    created_at: Mapped[DateTime] = mapped_column(
+    created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now()
     )
-    updated_at: Mapped[DateTime] = mapped_column(
+    updated_at: Mapped[datetime] = mapped_column(
         DateTime,
         onupdate=func.now(),
         server_default=FetchedValue(),
