@@ -1,4 +1,5 @@
 import enum
+from datetime import datetime
 from typing import TYPE_CHECKING, List, Optional
 
 from sqlalchemy import (DateTime, Enum, FetchedValue, ForeignKey, Integer,
@@ -10,6 +11,7 @@ from database.base_class import Base
 if TYPE_CHECKING:
     from .order_item import OrderItem
     from .payment import Payment
+    from .shipment_address import ShipmentAddress
     from .user import User
 
 
@@ -21,14 +23,13 @@ class Order_Status(enum.Enum):
 
 class Order(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("user.id"), nullable=False
-    )
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
+    address_id: Mapped[int] = mapped_column(ForeignKey("shipmentaddress.id"))
     description: Mapped[Optional[str]] = mapped_column(String(1023))
-    created_at: Mapped[DateTime] = mapped_column(
+    created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now()
     )
-    updated_at: Mapped[DateTime] = mapped_column(
+    updated_at: Mapped[datetime] = mapped_column(
         DateTime(),
         onupdate=func.now(),
         server_default=FetchedValue(),
@@ -44,3 +45,4 @@ class Order(Base):
         back_populates="order"
     )
     user: Mapped["User"] = relationship(back_populates="orders")
+    address: Mapped["ShipmentAddress"] = relationship()
