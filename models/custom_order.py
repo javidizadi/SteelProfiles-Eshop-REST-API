@@ -1,28 +1,50 @@
-from sqlalchemy import (NUMERIC, Column, DateTime, Enum, ForeignKey, Integer,
-                        Table, Text, func)
-from sqlalchemy.orm import relationship
+from datetime import datetime
+from typing import TYPE_CHECKING, List, Optional
 
-from database.db import TableBase
+from sqlalchemy import (NUMERIC, DateTime, Enum, FetchedValue, ForeignKey,
+                        Integer, Text, func)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from .order import Order_Status
+from database.base_class import Base
 
-attachment_CustomOrder = Table(
-    "attach_custom_order",
-    TableBase.metadata,
-    Column("attachment_id", ForeignKey("attachments.id")),
-    Column("custom_order_id", ForeignKey("custom_orders.id")),
-)
+if TYPE_CHECKING:
+    from .attachment import Attachment
+    from .custom_order_item import CustomOrderItem
+    from .order import Order_Status
 
 
-class CustomOrder(TableBase):
-    __tablename__ = "custom_orders"
-    id = Column(Integer, nullable=False, primary_key=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    description = Column(Text, nullable=True)
-    created_at = Column(DateTime, nullable=False, server_default=func.now())
-    updated_at = Column(DateTime, nullable=False, server_default=func.now())
-    order_status = Column(Enum(Order_Status), nullable=False)
-    price_rial = Column(NUMERIC(20, 2), nullable=True)
+class Attachment_CustomOrder(Base):
+    attachment_id: Mapped[int] = mapped_column(
+        ForeignKey("attachment.id"), nullable=False
+    )
+    custom_order_id: Mapped[int] = mapped_column(
+        ForeignKey("customorder.id"), nullable=False
+    )
 
-    items = relationship("CustomOrderItem")
-    attachments = relationship("Attachment", secondary="attach_custom_order")
+
+class CustomOrder(Base):
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
+    description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        onupdate=func.now(),
+        server_default=FetchedValue(),
+        server_onupdate=FetchedValue(),
+    )
+    order_status: Mapped["Order_Status"] = mapped_column(
+        Enum(Order_Status), nullable=False
+    )
+    price_rial: Mapped[Optional[float]] = mapped_column(
+        NUMERIC(20, 2), nullable=True
+    )
+
+    items: Mapped[List["CustomOrderItem"]] = relationship(
+        back_populates="custom_order"
+    )
+    attachments: Mapped[Optional[List["Attachment"]]] = relationship(
+        secondary="Attachment_CustomOrder"
+    )
