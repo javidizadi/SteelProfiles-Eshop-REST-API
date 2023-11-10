@@ -1,17 +1,18 @@
-"""init v20
+"""init v2.0
 
-Revision ID: 96c17f232cba
+Revision ID: 722f51604db5
 Revises: 
-Create Date: 2023-11-10 17:27:21.218533
+Create Date: 2023-11-10 19:01:55.213209
 
 """
 from typing import Sequence, Union
 
 import sqlalchemy as sa
 from alembic import op
+from sqlalchemy import FetchedValue
 
 # revision identifiers, used by Alembic.
-revision: str = "96c17f232cba"
+revision: str = "722f51604db5"
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -64,7 +65,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=sa.FetchedValue(),
+            server_default=FetchedValue(),
             nullable=False,
         ),
         sa.Column("full_name", sa.String(length=200), nullable=False),
@@ -104,7 +105,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=sa.FetchedValue(),
+            server_default=FetchedValue(),
             nullable=False,
         ),
         sa.ForeignKeyConstraint(
@@ -151,7 +152,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=sa.FetchedValue(),
+            server_default=FetchedValue(),
             nullable=False,
         ),
         sa.Column(
@@ -187,7 +188,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=sa.FetchedValue(),
+            server_default=FetchedValue(),
             nullable=False,
         ),
         sa.Column(
@@ -322,7 +323,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=sa.FetchedValue(),
+            server_default=FetchedValue(),
             nullable=False,
         ),
         sa.ForeignKeyConstraint(
