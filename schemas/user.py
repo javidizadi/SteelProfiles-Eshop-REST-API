@@ -1,33 +1,67 @@
 from datetime import datetime
-from typing import Annotated, List
+from re import compile
+from typing import Annotated, Optional
 
-from pydantic import BaseModel, EmailStr, Field, PositiveInt
+from pydantic import (BaseModel, EmailStr, Field, ValidationError,
+                      field_validator)
 
-from .custom_order import CustomOrder
-from .order import Order
-from .shipment_address import ShipmentAddress
+STRONG_PASSWORD_REGEX = compile(
+    r"^(?=.*[A-Z].*[A-Z])(?=.*[!@#$&*])\(?=.*[0-9].*[0-9])(?=.*[a-z].*[a-z].*[a-z]).{8}$"
+)
 
 
 class UserBase(BaseModel):
-    phone: Annotated[str, Field(pattern=r"^09\d{9}$")]
+    phone: Optional[str] = None
+    email: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    is_active: bool = True
+    is_superuser: bool = False
 
 
 class UserCreate(UserBase):
-    password: Annotated[str, Field()]
-    # pattern=r"^(?=.*[A-Z].*[A-Z])(?=.*[!@#$&*])\(?=.*[0-9].*[0-9])(?=.*[a-z].*[a-z].*[a-z]).{8}$")]
-
-
-class UserLogin(UserBase):
     password: str
+    phone: Annotated[str, Field(pattern=r"^09\d{9}$")]
+    email: Annotated[Optional[EmailStr], Field(max_length=100)] = None
+    first_name: Annotated[str, Field(max_length=100)]
+    last_name: Annotated[str, Field(max_length=100)]
+
+    @field_validator("password")
+    @classmethod
+    def check_password_strong(cls, v: str) -> str:
+        if STRONG_PASSWORD_REGEX.match(v) is None:
+            raise ValidationError("Your password isn't strong enough.")
+        return v
 
 
 class User(UserBase):
-    id: PositiveInt
-    email: Annotated[EmailStr | None, Field(max_length=100)] = None
-    first_name: Annotated[str, Field(max_length=100)]
-    last_name: Annotated[str, Field(max_length=100)]
-    is_active: bool
+    pass
+
+
+class UserUpdate(UserBase):
+    password: Optional[str] = None
+    phone: Annotated[Optional[str], Field(pattern=r"^09\d{9}$")] = None
+    email: Annotated[Optional[EmailStr], Field(max_length=100)] = None
+    first_name: Annotated[Optional[str], Field(max_length=100)] = None
+    last_name: Annotated[Optional[str], Field(max_length=100)] = None
+
+    @field_validator("password")
+    @classmethod
+    def check_password_strong(cls, v: str) -> str:
+        if STRONG_PASSWORD_REGEX.match(v) is None:
+            raise ValidationError("Your password isn't strong enough.")
+        return v
+
+
+class UserInDBBase(UserBase):
+    id: Optional[int] = None
+
+    class Config:
+        orm_mode = True
+
+
+class UserInDB(UserInDBBase):
+    hashed_password: str
     is_deleted: bool
     created_at: datetime
     updated_at: datetime
-    token_sub: str
