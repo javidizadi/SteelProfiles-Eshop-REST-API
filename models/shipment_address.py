@@ -1,14 +1,36 @@
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, func
-from database.db import TableBase
+from datetime import datetime
+from typing import TYPE_CHECKING, Optional
+
+from sqlalchemy import (
+    DateTime,
+    FetchedValue,
+    ForeignKey,
+    Integer,
+    String,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from database.base_class import Base
+
+if TYPE_CHECKING:
+    from .user import User
 
 
-class ShipmentAddress(TableBase):
-    __tablename__ = 'shipment_addresses'
+class ShipmentAddress(Base):
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(50), nullable=False)
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), index=True)
+    phone: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    address: Mapped[str] = mapped_column(String(1000), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        onupdate=func.now(),
+        server_default=FetchedValue(),
+        server_onupdate=FetchedValue(),
+    )
 
-    id = Column(Integer, nullable=False, primary_key=True)
-    name = Column(String(50), nullable=False)
-    user_id = Column(Integer, ForeignKey('users.id'), index=True)
-    phone = Column(String(20), nullable=True)
-    address = Column(String(1000), nullable=False)
-    created_at = Column(DateTime, nullable=False, server_default=func.now())
-    updated_at = Column(DateTime, nullable=False, server_default=func.now())
+    user: Mapped["User"] = relationship(back_populates="addresses")

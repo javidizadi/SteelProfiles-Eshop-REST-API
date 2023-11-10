@@ -1,13 +1,20 @@
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String
-from sqlalchemy.orm import relationship
-from database.db import TableBase
+from typing import List
+
+from sqlalchemy import Boolean, ForeignKey, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from database.base_class import Base
+from models.product import Product
 
 
-class SubCategory(TableBase):
-    __tablename__ = 'sub_categories'
-    id = Column(Integer, nullable=False, primary_key=True, index=True)
-    name = Column(String(100), nullable=False)
-    category_id = Column(Integer, ForeignKey('categories.id'), nullable=False)
-    is_active = Column(Boolean, nullable=False, server_default='true')
+class SubCategory(Base):
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    category_id: Mapped[int] = mapped_column(
+        ForeignKey("category.id"), nullable=False
+    )
+    is_active: Mapped[bool] = mapped_column(Boolean, server_default="true")
 
-    products = relationship('Product')
+    products: Mapped[List["Product"]] = relationship(
+        back_populates="subcategory_id"
+    )

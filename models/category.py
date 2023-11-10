@@ -1,12 +1,19 @@
-from sqlalchemy import Column, Integer, String, Boolean
-from sqlalchemy.orm import relationship
-from database.db import TableBase
+from typing import TYPE_CHECKING, List
+
+from sqlalchemy import Boolean, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from database.base_class import Base
+
+if TYPE_CHECKING:
+    from .sub_category import SubCategory
 
 
-class Category(TableBase):
-    __tablename__ = 'categories'
-    id = Column(Integer, nullable=False, primary_key=True, index=True)
-    name = Column(String(100), nullable=False)
-    is_active = Column(Boolean, nullable=False, server_default='true')
+class Category(Base):
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    name: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
+    is_active: Mapped[str] = mapped_column(Boolean, server_default="true")
 
-    sub_categories = relationship("SubCategory")
+    sub_categories: Mapped[List["SubCategory"]] = relationship(
+        back_populates="category_id", cascade="all, delete-orphan"
+    )

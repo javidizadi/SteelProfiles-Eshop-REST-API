@@ -1,13 +1,27 @@
-from sqlalchemy import NUMERIC, Column, ForeignKey, Integer
-from database.db import TableBase
+from typing import TYPE_CHECKING
+
+from sqlalchemy import NUMERIC, ForeignKey, Integer
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from database.base_class import Base
+
+if TYPE_CHECKING:
+    from .product import Product
 
 
-class ProfilSpec(TableBase):
-    __tablename__ = 'profil_specifications'
-    id = Column(Integer, primary_key=True, nullable=False, index=True)
-    product_id = Column(Integer, ForeignKey('products.id'), nullable=False)
-    thickness_mm = Column(NUMERIC(5, 2), nullable=False)
-    length_cm = Column(NUMERIC(5, 2), nullable=False)
-    width_cm = Column(NUMERIC(5, 2), nullable=False)
-    branch_length_m = Column(NUMERIC(5, 2), nullable=False)
-    branch_mass_kg = Column(NUMERIC(5, 2), nullable=False)
+class ProfilSpec(Base):
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    product_id: Mapped[int] = mapped_column(
+        ForeignKey("product.id"), nullable=False
+    )
+    thickness_mm: Mapped[float] = mapped_column(NUMERIC(5, 2), nullable=False)
+    length_cm: Mapped[float] = mapped_column(NUMERIC(5, 2), nullable=False)
+    width_cm: Mapped[float] = mapped_column(NUMERIC(5, 2), nullable=False)
+    branch_length_m: Mapped[float] = mapped_column(
+        NUMERIC(5, 2), nullable=False
+    )
+    branch_mass_kg: Mapped[float] = mapped_column(
+        NUMERIC(5, 2), nullable=False
+    )
+
+    product: Mapped["Product"] = relationship()
