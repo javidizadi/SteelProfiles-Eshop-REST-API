@@ -1,10 +1,12 @@
-from typing import List
+from typing import TYPE_CHECKING, List
 
 from sqlalchemy import Boolean, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
-from models.sub_category import SubCategory
+
+if TYPE_CHECKING:
+    from .sub_category import SubCategory
 
 
 class Category(Base):

@@ -2,8 +2,16 @@ import enum
 from datetime import datetime
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import (DateTime, Enum, FetchedValue, ForeignKey, Integer,
-                        Numeric, String, func)
+from sqlalchemy import (
+    DateTime,
+    Enum,
+    FetchedValue,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
@@ -36,7 +44,7 @@ class Order(Base):
         server_onupdate=FetchedValue(),
     )
     total_price_rial: Mapped[Optional[float]] = mapped_column(Numeric(20, 2))
-    order_status: Mapped["Order_Status"] = mapped_column(
+    order_status: Mapped[Order_Status] = mapped_column(
         Enum(Order_Status), nullable=False
     )
 

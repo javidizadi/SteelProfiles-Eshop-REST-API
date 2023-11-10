@@ -1,27 +1,36 @@
 from datetime import datetime
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import (NUMERIC, DateTime, Enum, FetchedValue, ForeignKey,
-                        Integer, Text, func)
+from sqlalchemy import (
+    NUMERIC,
+    Column,
+    DateTime,
+    Enum,
+    FetchedValue,
+    ForeignKey,
+    Integer,
+    Table,
+    Text,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
-from models.shipment_address import ShipmentAddress
+
+from .order import Order_Status
 
 if TYPE_CHECKING:
     from .attachment import Attachment
     from .custom_order_item import CustomOrderItem
-    from .order import Order_Status
+    from .shipment_address import ShipmentAddress
     from .user import User
 
-
-class Attachment_CustomOrder(Base):
-    attachment_id: Mapped[int] = mapped_column(
-        ForeignKey("attachment.id"), nullable=False
-    )
-    custom_order_id: Mapped[int] = mapped_column(
-        ForeignKey("customorder.id"), nullable=False
-    )
+attachment_customorder = Table(
+    "attachment_customorder",
+    Base.metadata,
+    Column("attachment_id", ForeignKey("attachment.id")),
+    Column("customorder_id", ForeignKey("customorder.id")),
+)
 
 
 class CustomOrder(Base):
@@ -49,7 +58,7 @@ class CustomOrder(Base):
         back_populates="custom_order"
     )
     attachments: Mapped[Optional[List["Attachment"]]] = relationship(
-        secondary="Attachment_CustomOrder"
+        secondary=attachment_customorder
     )
     user: Mapped["User"] = relationship(back_populates="custom_orders")
     address: Mapped["ShipmentAddress"] = relationship()
