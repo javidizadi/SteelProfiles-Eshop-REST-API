@@ -1,11 +1,11 @@
 from datetime import datetime
-from pydantic import EmailStr, BaseModel, Field, PositiveInt
 from typing import Annotated, List
 
-from models.user import Roles
+from pydantic import BaseModel, EmailStr, Field, PositiveInt
+
 from .custom_order import CustomOrder
-from .shipment_address import ShipmentAddress
 from .order import Order
+from .shipment_address import ShipmentAddress
 
 
 class UserBase(BaseModel):
@@ -31,4 +31,3 @@ class User(UserBase):
     created_at: datetime
     updated_at: datetime
     token_sub: str
-    role: Roles

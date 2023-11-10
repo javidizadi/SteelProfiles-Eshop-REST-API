@@ -15,5 +15,5 @@ class Category(Base):
     is_active: Mapped[str] = mapped_column(Boolean, server_default="true")
 
     sub_categories: Mapped[List["SubCategory"]] = relationship(
-        back_populates="category_id", cascade="all, delete-orphan"
+        back_populates="category", cascade="all, delete-orphan"
     )

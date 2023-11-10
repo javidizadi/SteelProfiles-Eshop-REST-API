@@ -1,10 +1,13 @@
-from typing import List
+from typing import TYPE_CHECKING, List
 
 from sqlalchemy import Boolean, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
-from models.product import Product
+
+if TYPE_CHECKING:
+    from .category import Category
+    from .product import Product
 
 
 class SubCategory(Base):
@@ -15,6 +18,9 @@ class SubCategory(Base):
     )
     is_active: Mapped[bool] = mapped_column(Boolean, server_default="true")
 
+    category: Mapped["Category"] = relationship(
+        back_populates="sub_categories"
+    )
     products: Mapped[List["Product"]] = relationship(
-        back_populates="subcategory_id"
+        back_populates="subcategory"
     )

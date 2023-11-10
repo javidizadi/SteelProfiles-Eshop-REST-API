@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database.base_class import Base
 
 if TYPE_CHECKING:
-    from models.product import Product
+    from .product import Product
 
 
 class Provider(Base):

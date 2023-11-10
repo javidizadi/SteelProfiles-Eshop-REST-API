@@ -6,7 +6,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database.base_class import Base
 
 if TYPE_CHECKING:
-    from models.provider import Provider
+    from .provider import Provider
+    from .sub_category import SubCategory
 
 
 class Product(Base):
@@ -21,3 +22,6 @@ class Product(Base):
     )
 
     provider: Mapped["Provider"] = relationship(back_populates="products")
+    subcategory: Mapped["SubCategory"] = relationship(
+        back_populates="products"
+    )
