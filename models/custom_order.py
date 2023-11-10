@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 
 attachment_customorder = Table(
     "attachment_customorder",
-    Base.metadata,
+    Base.metadata,  # type: ignore
     Column("attachment_id", ForeignKey("attachment.id")),
     Column("customorder_id", ForeignKey("customorder.id")),
 )
