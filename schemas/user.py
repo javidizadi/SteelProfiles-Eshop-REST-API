@@ -22,8 +22,7 @@ STRONG_PASSWORD_REGEX = compile(
 class UserBase(BaseModel):
     phone: Optional[str] = None
     email: Optional[str] = None
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
+    full_name: Optional[str] = None
     is_active: bool = True
     is_superuser: bool = False
 
@@ -32,8 +31,7 @@ class UserCreate(UserBase):
     password: str
     phone: Annotated[str, Field(pattern=r"^09\d{9}$")]
     email: Annotated[Optional[EmailStr], Field(max_length=100)] = None
-    first_name: Annotated[str, Field(max_length=100)]
-    last_name: Annotated[str, Field(max_length=100)]
+    full_name: Annotated[str, Field(max_length=200)]
 
     @field_validator("password")
     @classmethod
@@ -47,8 +45,7 @@ class UserUpdate(UserBase):
     password: Optional[str] = None
     phone: Annotated[Optional[str], Field(pattern=r"^09\d{9}$")] = None
     email: Annotated[Optional[EmailStr], Field(max_length=100)] = None
-    first_name: Annotated[Optional[str], Field(max_length=100)] = None
-    last_name: Annotated[Optional[str], Field(max_length=100)] = None
+    full_name: Annotated[Optional[str], Field(max_length=200)] = None
 
     @field_validator("password")
     @classmethod
