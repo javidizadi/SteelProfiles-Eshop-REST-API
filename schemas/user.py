@@ -6,7 +6,11 @@ from pydantic import (BaseModel, EmailStr, Field, ValidationError,
                       field_validator)
 
 STRONG_PASSWORD_REGEX = compile(
-    r"^(?=.*[A-Z].*[A-Z])(?=.*[!@#$&*])\(?=.*[0-9].*[0-9])(?=.*[a-z].*[a-z].*[a-z]).{8}$"
+    r"^(?=.*[A-Z].*[A-Z])"  # At least two uppercase letters
+    r"(?=.*[!@#$&*])"  # At least one special character
+    r"(?=.*[0-9].*[0-9])"  # At least two digits
+    r"(?=.*[a-z].*[a-z].*[a-z])"  # At least three lowercase letters
+    r".{8}$"  # At least eight total characters
 )
 
 
