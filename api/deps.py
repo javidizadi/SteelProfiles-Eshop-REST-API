@@ -1,0 +1,67 @@
+from typing import AsyncGenerator
+
+from decouple import config
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
+from jose import JWTError, jwt
+from pydantic import ValidationError
+from sqlalchemy.ext.asyncio import AsyncSession
+
+import crud
+import models
+import schemas
+from core.security import ALGORITHM
+from database.session import AsyncSessionLocal
+
+_JWT_SECRET = config("JWT_SECRET")
+reusable_oauth2 = OAuth2PasswordBearer(
+    tokenUrl=f"/{config('API_VERSION')}/login/access-token"
+)
+
+
+async def get_db() -> AsyncGenerator:
+    db = AsyncSessionLocal()
+    try:
+        yield db
+    finally:
+        await db.close()
+
+
+async def get_current_user(
+    db: AsyncSession = Depends(get_db), token: str = Depends(reusable_oauth2)
+) -> models.User:
+    try:
+        payload = jwt.decode(token, str(_JWT_SECRET), ALGORITHM)
+        token_data = schemas.TokenPayload(**payload)
+    except (JWTError, ValidationError):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Credentials are not valid.",
+        )
+    user = await crud.user.get(db, token_data.sub)
+    if user is None or user.is_deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="User not found."
+        )
+    return user
+
+
+async def get_current_active_user(
+    user: models.User = Depends(get_current_user),
+) -> models.User:
+    if not crud.user.is_active(user):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Inactive user."
+        )
+    return user
+
+
+async def get_current_active_superuser(
+    user: models.User = Depends(get_current_active_user),
+) -> models.User:
+    if not crud.user.is_superuser(user):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You don't have enough permissions.",
+        )
+    return user
