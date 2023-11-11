@@ -2,8 +2,13 @@ from datetime import datetime
 from re import compile
 from typing import Annotated, Optional
 
-from pydantic import (BaseModel, EmailStr, Field, ValidationError,
-                      field_validator)
+from pydantic import (
+    BaseModel,
+    EmailStr,
+    Field,
+    ValidationError,
+    field_validator,
+)
 
 STRONG_PASSWORD_REGEX = compile(
     r"^(?=.*[A-Z].*[A-Z])"  # At least two uppercase letters
@@ -38,10 +43,6 @@ class UserCreate(UserBase):
         return v
 
 
-class User(UserBase):
-    pass
-
-
 class UserUpdate(UserBase):
     password: Optional[str] = None
     phone: Annotated[Optional[str], Field(pattern=r"^09\d{9}$")] = None
@@ -62,6 +63,10 @@ class UserInDBBase(UserBase):
 
     class Config:
         orm_mode = True
+
+
+class User(UserInDBBase):
+    pass
 
 
 class UserInDB(UserInDBBase):

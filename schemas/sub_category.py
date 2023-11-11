@@ -25,3 +25,7 @@ class SubCategoryInDBBase(SubCategoryBase):
 
 class SubCategoryInDB(SubCategoryInDBBase):
     pass
+
+
+class SubCategory(SubCategoryInDBBase):
+    pass

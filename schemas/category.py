@@ -25,3 +25,7 @@ class CategoryInDBBase(CategoryBase):
 
 class CategoryInDB(CategoryInDBBase):
     pass
+
+
+class Category(CategoryInDBBase):
+    pass
