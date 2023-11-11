@@ -1,21 +1,27 @@
-from typing import Annotated, List
-from pydantic import BaseModel, Field, PositiveInt
+from typing import Annotated, Optional
 
-from .sub_category import SubCategory
+from pydantic import BaseModel, Field
 
 
 class CategoryBase(BaseModel):
-    name: Annotated[str, Field(max_length=100)]
-    is_active: bool
+    name: Optional[str] = None
+    is_active: bool = True
 
 
 class CategoryCreate(CategoryBase):
-    pass
+    name: Annotated[str, Field(max_length=100)]
 
 
 class CategoryUpdate(CategoryBase):
+    name: Annotated[Optional[str], Field(max_length=100)] = None
+
+
+class CategoryInDBBase(CategoryBase):
+    id: int
+
+    class Config:
+        orm_mode = True
+
+
+class CategoryInDB(CategoryInDBBase):
     pass
-
-
-class Category(CategoryBase):
-    id: PositiveInt
