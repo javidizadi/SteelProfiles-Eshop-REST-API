@@ -17,8 +17,6 @@ class UserBase(BaseModel):
     phone: Optional[str] = None
     email: Optional[str] = None
     full_name: Optional[str] = None
-    is_active: bool = True
-    is_superuser: bool = False
 
 
 class UserCreate(UserBase):
@@ -55,6 +53,8 @@ class User(UserInDBBase):
 
 class UserInDB(UserInDBBase):
     hashed_password: str
-    is_deleted: bool
     created_at: datetime
     updated_at: datetime
+    is_active: bool = True
+    is_deleted: bool = False
+    is_superuser: bool = False
