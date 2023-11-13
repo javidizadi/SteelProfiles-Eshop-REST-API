@@ -13,7 +13,8 @@ import schemas
 from core.security import ALGORITHM
 from database.session import AsyncSessionLocal
 
-_JWT_SECRET = config("JWT_SECRET")
+_JWT_SECRET = str(config("JWT_SECRET"))
+
 reusable_oauth2 = OAuth2PasswordBearer(
     tokenUrl=f"/{config('API_VERSION')}/login/access-token"
 )
@@ -31,7 +32,9 @@ async def get_current_user(
     db: AsyncSession = Depends(get_db), token: str = Depends(reusable_oauth2)
 ) -> models.User:
     try:
-        payload = jwt.decode(token, str(_JWT_SECRET), ALGORITHM)
+        payload = jwt.decode(
+            token=token, key=_JWT_SECRET, algorithms=[ALGORITHM]
+        )
         token_data = schemas.TokenPayload(**payload)
     except (JWTError, ValidationError):
         raise HTTPException(
