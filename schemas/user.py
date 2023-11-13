@@ -2,20 +2,14 @@ from datetime import datetime
 from re import compile
 from typing import Annotated, Optional
 
-from pydantic import (
-    BaseModel,
-    EmailStr,
-    Field,
-    ValidationError,
-    field_validator,
-)
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 STRONG_PASSWORD_REGEX = compile(
-    r"^(?=.*[A-Z].*[A-Z])"  # At least two uppercase letters
+    r"^(?=.*[A-Z])"  # At least one uppercase letters
     r"(?=.*[!@#$&*])"  # At least one special character
     r"(?=.*[0-9].*[0-9])"  # At least two digits
     r"(?=.*[a-z].*[a-z].*[a-z])"  # At least three lowercase letters
-    r".{8}$"  # At least eight total characters
+    r".{8}"  # At least eight total characters
 )
 
 
@@ -37,7 +31,7 @@ class UserCreate(UserBase):
     @classmethod
     def check_password_strong(cls, v: str) -> str:
         if STRONG_PASSWORD_REGEX.match(v) is None:
-            raise ValidationError("Your password isn't strong enough.")
+            raise ValueError("Your password isn't strong enough.")
         return v
 
 
@@ -46,13 +40,6 @@ class UserUpdate(UserBase):
     phone: Annotated[Optional[str], Field(pattern=r"^09\d{9}$")] = None
     email: Annotated[Optional[EmailStr], Field(max_length=100)] = None
     full_name: Annotated[Optional[str], Field(max_length=200)] = None
-
-    @field_validator("password")
-    @classmethod
-    def check_password_strong(cls, v: str) -> str:
-        if STRONG_PASSWORD_REGEX.match(v) is None:
-            raise ValidationError("Your password isn't strong enough.")
-        return v
 
 
 class UserInDBBase(UserBase):
