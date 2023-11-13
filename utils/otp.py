@@ -1,0 +1,33 @@
+from secrets import choice
+from string import digits
+
+from decouple import config
+from redis import StrictRedis
+
+_REDIS_HOST = str(config("REDIS_HOST"))
+_REDIS_PORT = int(config("REDIS_PORT"))
+_REDIS_OTP_DB_NUM = int(config("REDIS_OTP_DB_NUM"))
+
+_OTP_DIGITS = 6
+_DEFAULT_OTP_EXPIRE_PERIOD_SEC = 300
+
+
+_client = StrictRedis(
+    host=_REDIS_HOST,
+    port=_REDIS_PORT,
+    db=_REDIS_OTP_DB_NUM,
+    decode_responses=True,
+)
+
+
+def generate_otp(key: str, expire_period_sec: int | None = None) -> str:
+    if expire_period_sec is None:
+        expire_period_sec = _DEFAULT_OTP_EXPIRE_PERIOD_SEC
+    otp = "".join(choice(digits) for _ in range(_OTP_DIGITS))
+    _client.setex(name=key, time=expire_period_sec, value=otp)
+    return otp
+
+
+def verify_otp(key: str, otp: str) -> bool:
+    code = _client.get(key)
+    return bool(code) and code == otp
