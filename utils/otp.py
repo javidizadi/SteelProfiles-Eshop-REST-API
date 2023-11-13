@@ -8,7 +8,7 @@ _REDIS_HOST = str(config("REDIS_HOST"))
 _REDIS_PORT = int(config("REDIS_PORT"))
 _REDIS_OTP_DB_NUM = int(config("REDIS_OTP_DB_NUM"))
 
-_OTP_DIGITS = 6
+OTP_LENGTH = 6
 _DEFAULT_OTP_EXPIRE_PERIOD_SEC = 300
 
 
@@ -23,7 +23,7 @@ _client = StrictRedis(
 def generate_otp(key: str, expire_period_sec: int | None = None) -> str:
     if expire_period_sec is None:
         expire_period_sec = _DEFAULT_OTP_EXPIRE_PERIOD_SEC
-    otp = "".join(choice(digits) for _ in range(_OTP_DIGITS))
+    otp = "".join(choice(digits) for _ in range(OTP_LENGTH))
     _client.setex(name=key, time=expire_period_sec, value=otp)
     return otp
 
