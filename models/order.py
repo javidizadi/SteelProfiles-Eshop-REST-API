@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, List, Optional
 from sqlalchemy import (
     DateTime,
     Enum,
-    FetchedValue,
     ForeignKey,
     Integer,
     Numeric,
@@ -38,10 +37,8 @@ class Order(Base):
         DateTime, server_default=func.now()
     )
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime(),
-        onupdate=func.now(),
-        server_default=FetchedValue(),
-        server_onupdate=FetchedValue(),
+        DateTime,
+        server_default=func.now(),
     )
     total_price_rial: Mapped[Optional[float]] = mapped_column(Numeric(20, 2))
     order_status: Mapped[Order_Status] = mapped_column(

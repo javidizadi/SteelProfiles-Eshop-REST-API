@@ -6,7 +6,6 @@ from sqlalchemy import (
     Column,
     DateTime,
     Enum,
-    FetchedValue,
     ForeignKey,
     Integer,
     Table,
@@ -43,9 +42,7 @@ class CustomOrder(Base):
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime,
-        onupdate=func.now(),
-        server_default=FetchedValue(),
-        server_onupdate=FetchedValue(),
+        server_default=func.now(),
     )
     order_status: Mapped["Order_Status"] = mapped_column(
         Enum(Order_Status), nullable=False

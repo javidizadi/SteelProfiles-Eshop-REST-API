@@ -1,14 +1,7 @@
 from datetime import datetime
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import (
-    DateTime,
-    FetchedValue,
-    ForeignKey,
-    Integer,
-    String,
-    func,
-)
+from sqlalchemy import DateTime, ForeignKey, Integer, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
@@ -27,10 +20,7 @@ class ShipmentAddress(Base):
         DateTime, server_default=func.now()
     )
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime,
-        onupdate=func.now(),
-        server_default=FetchedValue(),
-        server_onupdate=FetchedValue(),
+        DateTime, server_default=func.now()
     )
 
     user: Mapped["User"] = relationship(back_populates="addresses")

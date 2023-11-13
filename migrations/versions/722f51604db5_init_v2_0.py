@@ -65,7 +65,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=FetchedValue(),
+            server_default=sa.text("now()"),
             nullable=False,
         ),
         sa.Column("full_name", sa.String(length=200), nullable=False),
@@ -105,7 +105,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=FetchedValue(),
+            server_default=sa.text("now()"),
             nullable=False,
         ),
         sa.ForeignKeyConstraint(
@@ -152,7 +152,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=FetchedValue(),
+            server_default=sa.text("now()"),
             nullable=False,
         ),
         sa.Column(
@@ -188,7 +188,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=FetchedValue(),
+            server_default=sa.text("now()"),
             nullable=False,
         ),
         sa.Column(
@@ -323,7 +323,7 @@ def upgrade() -> None:
         sa.Column(
             "updated_at",
             sa.DateTime(),
-            server_default=FetchedValue(),
+            server_default=sa.text("now()"),
             nullable=False,
         ),
         sa.ForeignKeyConstraint(
