@@ -27,9 +27,7 @@ class User(Base):
     phone: Mapped[str] = mapped_column(
         String(20), unique=True, index=True, nullable=False
     )
-    email: Mapped[Optional[str]] = mapped_column(
-        String(200), unique=True, index=True
-    )
+    email: Mapped[Optional[str]] = mapped_column(String(200), index=True)
     hashed_password: Mapped[str] = mapped_column(String(97), nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean(), server_default="true")
     is_deleted: Mapped[bool] = mapped_column(Boolean(), server_default="false")
