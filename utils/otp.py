@@ -30,4 +30,7 @@ def generate_otp(key: str, expire_period_sec: int | None = None) -> str:
 
 def verify_otp(key: str, otp: str) -> bool:
     code = _client.get(key)
-    return bool(code) and code == otp
+    if code and otp == code:
+        _client.delete(key)
+        return True
+    return False
