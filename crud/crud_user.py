@@ -74,6 +74,13 @@ class CRUDUser(CRUDBase[User, UserCreate, UserUpdate]):
     ) -> User:
         if not isinstance(obj_in, dict):
             obj_in = obj_in.model_dump()
+            keys_to_remove = [
+                key
+                for key, value in obj_in.items()
+                if value is None or value == ""
+            ]
+            for key in keys_to_remove:
+                del obj_in[key]
 
         if obj_in["password"] is not None:
             obj_in["hashed_password"] = hash_password(obj_in["password"])
