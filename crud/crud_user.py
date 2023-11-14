@@ -19,18 +19,16 @@ class CRUDUser(CRUDBase[User, UserCreate, UserUpdate]):
     async def get_by_phone(
         self, db: AsyncSession, phone: str
     ) -> Optional[User]:
-        result = await db.scalar(
-            select(User.id, User.is_deleted).where(User.phone == phone)
-        )
-        if result is None or result.is_deleted:
+        user_id = await db.scalar(select(User.id).where(User.phone == phone))
+        if user_id is None:
             return None
-        return await super().get(db=db, id=result.id)
+        return await super().get(db=db, id=user_id)
 
     async def authenticate(
         self, db: AsyncSession, phone: str, password: str
     ) -> Optional[User]:
         user = await self.get_by_phone(db, phone)
-        if user is None or user.is_deleted:
+        if not user:
             return None
         if not verify_password(password, user.hashed_password):
             return None
@@ -38,7 +36,7 @@ class CRUDUser(CRUDBase[User, UserCreate, UserUpdate]):
 
     async def get(self, db: AsyncSession, id: Any) -> Optional[User]:
         user = await super().get(db, id)
-        if user is None:
+        if not user:
             return None
         if user.is_deleted:
             return None
