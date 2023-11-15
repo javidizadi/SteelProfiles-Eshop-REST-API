@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING, List, Optional
 
 from sqlalchemy import Boolean, DateTime, Integer, String, func
+from sqlalchemy.event import listens_for
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
@@ -39,3 +40,8 @@ class User(Base):
     addresses: Mapped[List["ShipmentAddress"]] = relationship(
         back_populates="user"
     )
+
+
+@listens_for(User, "before_update")
+def update_updated_at(mapper, connection, target):
+    target.updated_at = func.now()
