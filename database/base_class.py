@@ -1,8 +1,6 @@
-from datetime import datetime
 from typing import Any
 
-from sqlalchemy import DateTime, func
-from sqlalchemy.orm import Mapped, as_declarative, declared_attr, mapped_column
+from sqlalchemy.orm import as_declarative, declared_attr
 
 
 @as_declarative()
@@ -13,10 +11,3 @@ class Base:
     @declared_attr  # type: ignore
     def __tablename__(cls) -> str:
         return cls.__name__.lower()
-
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime, server_default=func.now()
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime, server_default=func.now(), onupdate=func.now()
-    )
