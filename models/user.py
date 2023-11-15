@@ -32,3 +32,8 @@ class User(Base):
     addresses: Mapped[List["ShipmentAddress"]] = relationship(
         back_populates="user"
     )
+
+
+@listens_for(User, "before_update")
+def update_updated_at(mapper, connection, target):
+    target.updated_at = func.now()

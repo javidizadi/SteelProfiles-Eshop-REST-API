@@ -8,6 +8,7 @@ from sqlalchemy import (
     Numeric,
     String,
 )
+from sqlalchemy.event import listens_for
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
@@ -41,3 +42,8 @@ class Order(Base):
     )
     user: Mapped["User"] = relationship(back_populates="orders")
     address: Mapped["ShipmentAddress"] = relationship()
+
+
+@listens_for(Order, "before_update")
+def update_updated_at(mapper, connection, target):
+    target.updated_at = func.now()

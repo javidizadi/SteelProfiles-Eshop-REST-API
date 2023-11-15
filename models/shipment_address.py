@@ -17,3 +17,8 @@ class ShipmentAddress(Base):
     address: Mapped[str] = mapped_column(String(1000), nullable=False)
 
     user: Mapped["User"] = relationship(back_populates="addresses")
+
+
+@listens_for(ShipmentAddress, "before_update")
+def update_updated_at(mapper, connection, target):
+    target.updated_at = func.now()

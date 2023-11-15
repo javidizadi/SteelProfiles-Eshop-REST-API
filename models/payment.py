@@ -9,6 +9,7 @@ from sqlalchemy import (
     String,
 )
 from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.event import listens_for
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
@@ -39,3 +40,8 @@ class Payment(Base):
     )
 
     order: Mapped["Order"] = relationship(back_populates="payments")
+
+
+@listens_for(Payment, "before_update")
+def update_updated_at(mapper, connection, target):
+    target.updated_at = func.now()
