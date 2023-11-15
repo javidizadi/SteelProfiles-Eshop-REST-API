@@ -9,7 +9,6 @@ from typing import Sequence, Union
 
 import sqlalchemy as sa
 from alembic import op
-from sqlalchemy import FetchedValue
 
 # revision identifiers, used by Alembic.
 revision: str = "722f51604db5"
