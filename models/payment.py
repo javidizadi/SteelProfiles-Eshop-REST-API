@@ -1,15 +1,12 @@
-from datetime import datetime
 from enum import Enum as EnumBase
 from typing import TYPE_CHECKING, Optional
 
 from sqlalchemy import (
     NUMERIC,
-    DateTime,
     Enum,
     ForeignKey,
     Integer,
     String,
-    func,
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.event import listens_for
@@ -40,12 +37,6 @@ class Payment(Base):
     status_code: Mapped[int] = mapped_column(Integer, nullable=False)
     payment_status: Mapped[Payment_Status] = mapped_column(
         Enum(Payment_Status), server_default="Pending"
-    )
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime, server_default=func.now()
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime, server_default=func.now()
     )
 
     order: Mapped["Order"] = relationship(back_populates="payments")

@@ -1,16 +1,13 @@
-from datetime import datetime
 from typing import TYPE_CHECKING, List, Optional
 
 from sqlalchemy import (
     NUMERIC,
     Column,
-    DateTime,
     Enum,
     ForeignKey,
     Integer,
     Table,
     Text,
-    func,
 )
 from sqlalchemy.event import listens_for
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -38,13 +35,6 @@ class CustomOrder(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
     address_id: Mapped[int] = mapped_column(ForeignKey("shipmentaddress.id"))
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime, server_default=func.now()
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime,
-        server_default=func.now(),
-    )
     order_status: Mapped["Order_Status"] = mapped_column(
         Enum(Order_Status), nullable=False
     )

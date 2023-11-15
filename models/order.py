@@ -1,15 +1,12 @@
 import enum
-from datetime import datetime
 from typing import TYPE_CHECKING, List, Optional
 
 from sqlalchemy import (
-    DateTime,
     Enum,
     ForeignKey,
     Integer,
     Numeric,
     String,
-    func,
 )
 from sqlalchemy.event import listens_for
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -34,13 +31,6 @@ class Order(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
     address_id: Mapped[int] = mapped_column(ForeignKey("shipmentaddress.id"))
     description: Mapped[Optional[str]] = mapped_column(String(1023))
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime, server_default=func.now()
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime,
-        server_default=func.now(),
-    )
     total_price_rial: Mapped[Optional[float]] = mapped_column(Numeric(20, 2))
     order_status: Mapped[Order_Status] = mapped_column(
         Enum(Order_Status), nullable=False
