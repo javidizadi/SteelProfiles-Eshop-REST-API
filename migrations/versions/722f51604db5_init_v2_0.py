@@ -38,7 +38,7 @@ def upgrade() -> None:
         sa.Column("id", sa.Integer(), nullable=False),
         sa.Column("name", sa.String(length=100), nullable=False),
         sa.Column(
-            "is_active", sa.Boolean(), server_default="true", nullable=False
+            "is_active", sa.Boolean(), server_default="false", nullable=False
         ),
         sa.PrimaryKeyConstraint("id"),
     )
@@ -73,7 +73,7 @@ def upgrade() -> None:
         sa.Column("email", sa.String(length=200), nullable=True),
         sa.Column("hashed_password", sa.String(length=97), nullable=False),
         sa.Column(
-            "is_active", sa.Boolean(), server_default="true", nullable=False
+            "is_active", sa.Boolean(), server_default="false", nullable=False
         ),
         sa.Column(
             "is_deleted", sa.Boolean(), server_default="false", nullable=False
@@ -126,7 +126,7 @@ def upgrade() -> None:
         sa.Column("name", sa.String(length=100), nullable=False),
         sa.Column("category_id", sa.Integer(), nullable=False),
         sa.Column(
-            "is_active", sa.Boolean(), server_default="true", nullable=False
+            "is_active", sa.Boolean(), server_default="false", nullable=False
         ),
         sa.ForeignKeyConstraint(
             ["category_id"],

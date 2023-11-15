@@ -19,7 +19,7 @@ class User(Base):
     )
     email: Mapped[Optional[str]] = mapped_column(String(200), index=True)
     hashed_password: Mapped[str] = mapped_column(String(97), nullable=False)
-    is_active: Mapped[bool] = mapped_column(Boolean(), server_default="true")
+    is_active: Mapped[bool] = mapped_column(Boolean(), server_default="false")
     is_deleted: Mapped[bool] = mapped_column(Boolean(), server_default="false")
     is_superuser: Mapped[bool] = mapped_column(
         Boolean(), server_default="false"
