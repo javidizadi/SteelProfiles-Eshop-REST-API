@@ -12,6 +12,8 @@ STRONG_PASSWORD_REGEX = compile(
     r".{8}"  # At least eight total characters
 )
 
+PHONE_REGEX = r"09/d{9}$"
+
 
 class UserBase(BaseModel):
     phone: Optional[str] = None
@@ -21,7 +23,7 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     password: str
-    phone: Annotated[str, Field(pattern=r"^09\d{9}$")]
+    phone: Annotated[str, Field(pattern=PHONE_REGEX)]
     email: Annotated[Optional[EmailStr], Field(max_length=100)] = None
     full_name: Annotated[str, Field(max_length=200)]
 
@@ -35,7 +37,7 @@ class UserCreate(UserBase):
 
 class UserUpdate(UserBase):
     password: Optional[str] = None
-    phone: Annotated[Optional[str], Field(pattern=r"^09\d{9}$")] = None
+    phone: Annotated[Optional[str], Field(pattern=PHONE_REGEX)] = None
     email: Annotated[Optional[EmailStr], Field(max_length=100)] = None
     full_name: Annotated[Optional[str], Field(max_length=200)] = None
 
@@ -55,6 +57,6 @@ class UserInDB(UserInDBBase):
     hashed_password: str
     created_at: datetime
     updated_at: datetime
-    is_active: bool = True
+    is_active: bool = False
     is_deleted: bool = False
     is_superuser: bool = False
