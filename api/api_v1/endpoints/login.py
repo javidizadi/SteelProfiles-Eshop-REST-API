@@ -25,27 +25,6 @@ OTP_SMS_TEMPLATE = f"""
 OTP_TYPE = Annotated[str, Body(pattern=rf"^\d{{{OTP_LENGTH}}}$")]
 
 
-@router.post(
-    "/signup", response_model=schemas.User, status_code=status.HTTP_201_CREATED
-)
-async def signup(
-    user_in: schemas.UserCreate, db: AsyncSession = Depends(deps.get_db)
-):
-    """
-    Signup user and return user detail if done.
-    """
-    user = await crud.user.get_by_phone(db, phone=user_in.phone)
-    if user:
-        raise HTTPException(
-            status_code=400,
-            detail="Phone already exists in the system",
-        )
-
-    user_in.model_dump()
-    user = await crud.user.create(db, obj_in=user_in)
-    return user
-
-
 @router.post("/login/access-token", response_model=schemas.Token)
 async def login_access_token(
     form_data: OAuth2PasswordRequestForm = Depends(),
