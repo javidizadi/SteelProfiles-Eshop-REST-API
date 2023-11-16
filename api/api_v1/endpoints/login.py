@@ -57,7 +57,7 @@ async def login_otp(
     """
     Login using OTP
     """
-    if verify_otp(key=phone, otp=otp):
+    if await verify_otp(key=phone, otp=otp):
         user = await crud.user.get_by_phone(db=db, phone=phone)
         if not user:
             raise HTTPException(
@@ -88,7 +88,7 @@ async def otp_request(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="User not found.",
         )
-    otp_code = generate_otp(phone)
+    otp_code = await generate_otp(phone)
     sms_api.send(
         phone=phone, content=OTP_SMS_TEMPLATE.replace("otp_code", otp_code)
     )
@@ -105,7 +105,7 @@ async def active_account(
     """
     Active account using OTP
     """
-    if verify_otp(key=phone, otp=otp):
+    if await verify_otp(key=phone, otp=otp):
         user = await crud.user.get_by_phone(db=db, phone=phone)
         if not user:
             raise HTTPException(
@@ -135,7 +135,7 @@ async def reset_password(
             detail="Your password is not strong enough.",
         )
 
-    if verify_otp(phone, otp_code):
+    if await verify_otp(phone, otp_code):
         current_user = await crud.user.get_by_phone(db=db, phone=phone)
         if current_user:
             await crud.user.update(

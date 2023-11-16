@@ -2,7 +2,7 @@ from secrets import choice
 from string import digits
 
 from decouple import config
-from redis import StrictRedis
+from redis import asyncio as aioredis
 
 _REDIS_HOST = str(config("REDIS_HOST"))
 _REDIS_PORT = int(config("REDIS_PORT"))
@@ -12,7 +12,7 @@ OTP_LENGTH = 6
 _DEFAULT_OTP_EXPIRE_PERIOD_SEC = 300
 
 
-_client = StrictRedis(
+_client = aioredis.StrictRedis(
     host=_REDIS_HOST,
     port=_REDIS_PORT,
     db=_REDIS_OTP_DB_NUM,
@@ -20,17 +20,17 @@ _client = StrictRedis(
 )
 
 
-def generate_otp(key: str, expire_period_sec: int | None = None) -> str:
+async def generate_otp(key: str, expire_period_sec: int | None = None) -> str:
     if expire_period_sec is None:
         expire_period_sec = _DEFAULT_OTP_EXPIRE_PERIOD_SEC
     otp = "".join(choice(digits) for _ in range(OTP_LENGTH))
-    _client.setex(name=key, time=expire_period_sec, value=otp)
+    await _client.setex(name=key, time=expire_period_sec, value=otp)
     return otp
 
 
-def verify_otp(key: str, otp: str) -> bool:
-    code = _client.get(key)
+async def verify_otp(key: str, otp: str) -> bool:
+    code = await _client.get(key)
     if code and otp == code:
-        _client.delete(key)
+        await _client.delete(key)
         return True
     return False
