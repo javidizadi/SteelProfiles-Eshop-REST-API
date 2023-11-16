@@ -12,7 +12,7 @@ STRONG_PASSWORD_REGEX = compile(
     r".{8}"  # At least eight total characters
 )
 
-PHONE_REGEX = r"09/d{9}$"
+PHONE_REGEX = r"^09\d{9}$"
 
 
 class UserBase(BaseModel):
