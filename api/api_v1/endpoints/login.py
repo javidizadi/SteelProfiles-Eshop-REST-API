@@ -88,7 +88,7 @@ async def otp_request(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="User not found.",
         )
-    if otp_exists(phone):
+    if await otp_exists(phone):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="OTP code already sent.",
@@ -117,13 +117,19 @@ async def active_account(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="User not found.",
             )
+        if user.is_active:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="User already activated.",
+            )
     else:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid OTP code."
         )
 
-    await crud.user.update(db=db, db_obj=user, obj_in={"is_active": True})
-    return "Account activated."
+    return await crud.user.update(
+        db=db, db_obj=user, obj_in={"is_active": True}
+    )
 
 
 @router.post("/reset-password")
