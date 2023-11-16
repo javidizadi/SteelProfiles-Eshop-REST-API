@@ -82,7 +82,7 @@ class CRUDUser(CRUDBase[User, UserCreate, UserUpdate]):
             for key in keys_to_remove:
                 del obj_in[key]
 
-        if obj_in["password"] is not None:
+        if obj_in.get("password") is not None:
             obj_in["hashed_password"] = hash_password(obj_in["password"])
             del obj_in["password"]
 
