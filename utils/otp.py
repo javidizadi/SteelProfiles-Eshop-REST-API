@@ -34,3 +34,8 @@ async def verify_otp(key: str, otp: str) -> bool:
         await _client.delete(key)
         return True
     return False
+
+
+async def otp_exists(key: str) -> bool:
+    count = await _client.exists(key)
+    return count == 1

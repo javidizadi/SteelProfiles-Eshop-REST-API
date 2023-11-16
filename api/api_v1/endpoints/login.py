@@ -12,7 +12,7 @@ from api import deps
 from core import security
 from schemas.user import PHONE_REGEX, STRONG_PASSWORD_REGEX
 from utils import sms_api
-from utils.otp import OTP_LENGTH, generate_otp, verify_otp
+from utils.otp import OTP_LENGTH, generate_otp, otp_exists, verify_otp
 
 router = APIRouter()
 
@@ -87,6 +87,11 @@ async def otp_request(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="User not found.",
+        )
+    if otp_exists(phone):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="OTP code already sent.",
         )
     otp_code = await generate_otp(phone)
     sms_api.send(
