@@ -17,8 +17,8 @@ class Product(Base):
     sub_category_id: Mapped[int] = mapped_column(
         Integer, ForeignKey("subcategory.id"), nullable=False
     )
-    provider_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("provider.id"), nullable=False
+    provider_id: Mapped[Optional[int]] = mapped_column(
+        Integer, ForeignKey("provider.id"), nullable=True
     )
 
     provider: Mapped["Provider"] = relationship(back_populates="products")
