@@ -1,17 +1,10 @@
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import (
-    NUMERIC,
-    Column,
-    Enum,
-    ForeignKey,
-    Integer,
-    Table,
-    Text,
-)
+from sqlalchemy import NUMERIC, Column, Enum, ForeignKey, Integer, Table, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
+from models.custom_order_payment import CustomOrderPayment
 
 from .order import Order_Status
 
@@ -49,3 +42,6 @@ class CustomOrder(Base):
     )
     user: Mapped["User"] = relationship(back_populates="custom_orders")
     address: Mapped["ShipmentAddress"] = relationship()
+    payments: Mapped[List["CustomOrderPayment"]] = relationship(
+        back_populates="custom_order"
+    )
