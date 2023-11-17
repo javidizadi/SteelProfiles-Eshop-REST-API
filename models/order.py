@@ -1,13 +1,7 @@
 import enum
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import (
-    Enum,
-    ForeignKey,
-    Integer,
-    Numeric,
-    String,
-)
+from sqlalchemy import Enum, ForeignKey, Integer, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
@@ -20,9 +14,9 @@ if TYPE_CHECKING:
 
 
 class Order_Status(enum.Enum):
-    Delivered = "delivered"
-    Pending = "pending"
-    Canceled = "canceled"
+    Delivered = "Delivered"
+    Pending = "Pending"
+    Canceled = "Canceled"
 
 
 class Order(Base):

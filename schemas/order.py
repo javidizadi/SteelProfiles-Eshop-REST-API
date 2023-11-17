@@ -1,31 +1,43 @@
-from pydantic import BaseModel, Field, PositiveInt
-from enum import Enum
 from datetime import datetime
 from typing import Annotated
 
+from pydantic import BaseModel, Field
 
-class OrderStatusEnum(str, Enum):
-    Delivered = 'delivered'
-    Pending = 'pending'
-    Canceled = 'canceled'
+from models.order import Order_Status
 
 
 class OrderBase(BaseModel):
-    user_id: PositiveInt
-    description: Annotated[str | None, Field(max_length=1023)] = None
+    description: str | None = None
     total_price_rial: float | None = None
-    order_status: OrderStatusEnum
+    order_status: Order_Status | None = None
 
 
 class OrderCreate(OrderBase):
-    pass
+    description: Annotated[str | None, Field(max_length=1023)] = None
+    total_price_rial: Annotated[float | None, Field(ge=0)] = None
+    order_status: Annotated[Order_Status, Field()] = Order_Status.Pending
 
 
 class OrderUpdate(OrderBase):
-    pass
+    description: Annotated[str | None, Field(max_length=1023)] = None
+    total_price_rial: Annotated[float | None, Field(ge=0)] = None
+    order_status: Annotated[Order_Status | None, Field()] = None
 
 
-class Order(OrderBase):
-    id: PositiveInt
+class OrderInDBBase(OrderBase):
+    id: int
+    user_id: int
+    address_id: int
+    order_status: Order_Status
+
+    class Config:
+        from_attributes = True
+
+
+class OrderInDB(OrderInDBBase):
     created_at: datetime
     updated_at: datetime
+
+
+class Order(OrderInDBBase):
+    pass
