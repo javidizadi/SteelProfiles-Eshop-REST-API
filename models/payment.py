@@ -1,13 +1,7 @@
 from enum import Enum as EnumBase
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import (
-    NUMERIC,
-    Enum,
-    ForeignKey,
-    Integer,
-    String,
-)
+from sqlalchemy import NUMERIC, Enum, ForeignKey, Integer, String
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -18,9 +12,9 @@ if TYPE_CHECKING:
 
 
 class Payment_Status(EnumBase):
-    Pending = "pending"
-    Done = "done"
-    Error = "error"
+    Pending = "Pending"
+    Done = "Done"
+    Error = "Error"
 
 
 class Payment(Base):
