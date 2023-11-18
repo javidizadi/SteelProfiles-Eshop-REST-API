@@ -6,6 +6,7 @@ dist
 coverage.xml
 test.db
 log.txt
+Pipfile
 Pipfile.lock
 env3.*
 env
