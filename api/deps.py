@@ -1,7 +1,7 @@
 from typing import AsyncGenerator
 
 from decouple import config
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, Header, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
 from pydantic import ValidationError
@@ -13,6 +13,7 @@ import schemas
 from core.security import ALGORITHM
 from database.session import AsyncSessionLocal
 
+MAX_UPLOAD_SIZE_MB = int(config("MAX_UPLOAD_SIZE_MB"))
 _JWT_SECRET = str(config("JWT_SECRET"))
 
 reusable_oauth2 = OAuth2PasswordBearer(
@@ -68,3 +69,9 @@ async def get_current_active_superuser(
             detail="You don't have enough permissions.",
         )
     return user
+
+
+async def valid_content_length(
+    content_length: int = Header(..., lt=MAX_UPLOAD_SIZE_MB * (10**6))
+):
+    return content_length
