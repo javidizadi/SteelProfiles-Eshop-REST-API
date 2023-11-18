@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import NUMERIC, Column, Enum, ForeignKey, Integer, Table, Text
+from sqlalchemy import NUMERIC, Enum, ForeignKey, Integer, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
@@ -9,17 +9,10 @@ from models.custom_order_payment import CustomOrderPayment
 from .order import Order_Status
 
 if TYPE_CHECKING:
-    from .attachment import Attachment
+    from .attachment import CustomOrderAttachment
     from .custom_order_item import CustomOrderItem
     from .shipment_address import ShipmentAddress
     from .user import User
-
-attachment_customorder = Table(
-    "attachment_customorder",
-    Base.metadata,  # type: ignore
-    Column("attachment_id", ForeignKey("attachment.id")),
-    Column("customorder_id", ForeignKey("customorder.id")),
-)
 
 
 class CustomOrder(Base):
@@ -37,9 +30,9 @@ class CustomOrder(Base):
     items: Mapped[List["CustomOrderItem"]] = relationship(
         back_populates="custom_order"
     )
-    attachments: Mapped[Optional[List["Attachment"]]] = relationship(
-        secondary=attachment_customorder
-    )
+    attachments: Mapped[
+        Optional[List["CustomOrderAttachment"]]
+    ] = relationship(back_populates="custom_order")
     user: Mapped["User"] = relationship(back_populates="custom_orders")
     address: Mapped["ShipmentAddress"] = relationship()
     payments: Mapped[List["CustomOrderPayment"]] = relationship(

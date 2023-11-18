@@ -1,15 +1,26 @@
-from sqlalchemy import Integer, String, func
+from sqlalchemy import ForeignKey, Integer, String, func
 from sqlalchemy.dialects import postgresql
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base
+from models.custom_order import CustomOrder
 
 
-class Attachment(Base):
+class AttachmentBase:
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     file_name: Mapped[str] = mapped_column(String(200), nullable=False)
     file_id: Mapped[str] = mapped_column(
         postgresql.UUID(as_uuid=False),
         server_default=func.gen_random_uuid(),
         nullable=False,
+    )
+
+
+class CustomOrderAttachment(Base, AttachmentBase):
+    custom_order_id: Mapped[int] = mapped_column(
+        ForeignKey("customorder.id"), nullable=False
+    )
+
+    custom_order: Mapped["CustomOrder"] = relationship(
+        back_populates="attachments"
     )

@@ -1,6 +1,6 @@
-from .attachment import Attachment  # noqa
+from .attachment import CustomOrderAttachment  # noqa
 from .category import Category  # noqa
-from .custom_order import CustomOrder, attachment_customorder  # noqa
+from .custom_order import CustomOrder  # noqa
 from .custom_order_item import CustomOrderItem, ProductShape  # noqa
 from .order import Order  # noqa
 from .order_item import OrderItem  # noqa
