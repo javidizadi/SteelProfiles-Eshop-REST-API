@@ -68,7 +68,7 @@ async def update_provider(
     """
     Update a provider by ID
     """
-    provider_db = await crud.provider.get(db, provider_id)
+    provider_db = await crud.provider.get(db, id=provider_id)
 
     if not provider_db:
         raise HTTPException(
@@ -92,7 +92,7 @@ async def delete_provider(
     """
     Delete provider by ID
     """
-    provider_db = await crud.provider.get(db, provider_id)
+    provider_db = await crud.provider.get(db, id=provider_id)
     if not provider_db:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Provider not found."

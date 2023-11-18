@@ -35,7 +35,7 @@ class CRUDUser(CRUDBase[User, UserCreate, UserUpdate]):
         return user
 
     async def get(self, db: AsyncSession, id: Any) -> Optional[User]:
-        user = await super().get(db, id)
+        user = await super().get(db, id=id)
         if not user:
             return None
         if user.is_deleted:
@@ -82,7 +82,7 @@ class CRUDUser(CRUDBase[User, UserCreate, UserUpdate]):
         return await super().update(db, db_obj=db_obj, obj_in=obj_in)
 
     async def delete(self, db: AsyncSession, *, id: int) -> Optional[User]:
-        user = await super().get(db, id)
+        user = await super().get(db, id=id)
         if user:
             update_data = {"is_deleted": True}
             result = await super().update(db, db_obj=user, obj_in=update_data)

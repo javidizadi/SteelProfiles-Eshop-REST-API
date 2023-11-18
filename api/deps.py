@@ -41,7 +41,7 @@ async def get_current_user(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Credentials are not valid.",
         )
-    user = await crud.user.get(db, token_data.sub)
+    user = await crud.user.get(db, id=token_data.sub)
     if user is None or user.is_deleted:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="User not found."
