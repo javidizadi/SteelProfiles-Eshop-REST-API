@@ -38,6 +38,7 @@ async def get_provider_by_id(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Provider not found."
         )
+    return provider_db
 
 
 @router.post(
