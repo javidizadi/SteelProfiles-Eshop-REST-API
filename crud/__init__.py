@@ -1,2 +1,3 @@
-from .crud_provider import provider
-from .crud_user import user
+from .crud_attachment import CustomOrderAttachment  # noqa
+from .crud_provider import provider  # noqa
+from .crud_user import user  # noqa
