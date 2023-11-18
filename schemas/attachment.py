@@ -1,6 +1,5 @@
 from datetime import datetime
 from typing import Annotated, Optional
-from uuid import UUID
 
 from pydantic import BaseModel, Field
 
@@ -11,23 +10,26 @@ class AttachmentBase(BaseModel):
 
 class AttachmentCreate(AttachmentBase):
     file_name: Annotated[str, Field(max_length=200)]
+    file_id: str
 
 
 class AttachmentUpdate(AttachmentBase):
     file_name: Annotated[Optional[str], Field(max_length=200)] = None
 
 
-class AttachmentInDBBase(AttachmentBase):
+class CustomOrderAttachmentInDBBase(AttachmentBase):
     id: int
-    file_id: UUID
+    custom_order_id: int
 
     class Config:
         from_attributes = True
 
 
-class AttachmentInDB(AttachmentInDBBase):
+class CustomOrderAttachmentInDB(CustomOrderAttachmentInDBBase):
+    file_id: str
     created_at: datetime
+    updated_at: datetime
 
 
-class Attachment(AttachmentInDBBase):
+class CustomOrderAttachment(CustomOrderAttachmentInDBBase):
     pass
