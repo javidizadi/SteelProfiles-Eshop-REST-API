@@ -12,9 +12,9 @@ if TYPE_CHECKING:
 
 
 class Payment_Status(EnumBase):
-    Pending = "Pending"
-    Done = "Done"
-    Error = "Error"
+    Pending = "pending"
+    Done = "done"
+    Error = "error"
 
 
 class Payment(Base):
