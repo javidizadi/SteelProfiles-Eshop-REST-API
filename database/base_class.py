@@ -2,11 +2,12 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import DateTime, func
+from sqlalchemy.ext.asyncio import AsyncAttrs
 from sqlalchemy.orm import Mapped, as_declarative, declared_attr, mapped_column
 
 
 @as_declarative()
-class Base:
+class Base(AsyncAttrs):
     id: Any
     __name__: str
 
