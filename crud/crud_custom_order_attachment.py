@@ -11,7 +11,7 @@ from schemas.attachment import AttachmentCreate, AttachmentUpdate
 class CRUDCustomOrderAttachment(
     CRUDBase[CustomOrderAttachment, AttachmentCreate, AttachmentUpdate]
 ):
-    async def create_with_custom_order(
+    async def create(
         self,
         db: AsyncSession,
         *,
@@ -26,7 +26,7 @@ class CRUDCustomOrderAttachment(
         await db.refresh(db_obj)
         return db_obj
 
-    async def get_multi_by_customer_id(
+    async def get_multi_by_custom_order(
         self,
         db: AsyncSession,
         *,
@@ -41,6 +41,16 @@ class CRUDCustomOrderAttachment(
             .offset(skip)
         )
         return list(result.all())
+
+    async def change_custom_order(
+        self,
+        db: AsyncSession,
+        *,
+        db_obj: CustomOrderAttachment,
+        new_custom_order_id: int
+    ):
+        # TODO: Complete after write all crud funcs
+        pass
 
 
 custom_order_attachment = CRUDCustomOrderAttachment(CustomOrderAttachment)
