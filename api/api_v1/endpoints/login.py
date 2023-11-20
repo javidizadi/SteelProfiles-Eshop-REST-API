@@ -17,11 +17,15 @@ from utils.otp import OTP_LENGTH, generate_otp, otp_exists, verify_otp
 router = APIRouter()
 
 PROJECT_NAME = str(config("PROJECT_NAME"))
-OTP_SMS_TEMPLATE = f"""
-{PROJECT_NAME}
-کد: otp_code
-"""
 
+# TODO : TEMP for TEST
+# OTP_SMS_TEMPLATE = f"""
+# {PROJECT_NAME}
+# کد: otp_code
+# """
+OTP_SMS_TEMPLATE = """
+OTP: otp_code
+"""
 OTP_TYPE = Annotated[str, Body(pattern=rf"^\d{{{OTP_LENGTH}}}$")]
 
 
