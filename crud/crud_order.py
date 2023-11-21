@@ -27,31 +27,17 @@ class CRUDOrder(CRUDBase[Order, OrderCreate, OrderUpdate]):
         await db.refresh(obj_db)
         return obj_db
 
-    async def get_by_user(
-        self, db: AsyncSession, *, user_id: Any, id: Any
-    ) -> Optional[Order]:
-        result = await db.scalars(
-            select(Order.id)
-            .filter(Order.user_id == user_id)
-            .filter(Order.id == id)
-        )
-        if not result.one_or_none():
-            return None
-        return await super().get(db, id=id)
-
-    async def get_multi_by_user(
+    async def get_multi(
         self,
         db: AsyncSession,
         *,
+        user_id: Any | None = None,
         skip: int = 0,
-        limit: int = 100,
-        user_id: Any
+        limit: int = 100
     ) -> List[Order]:
-        q = (
-            select(Order)
-            .where(Order.user_id == user_id)
-            .offset(skip)
-            .limit(limit)
-        )
-        result = await db.scalars(q)
-        return list(result.all())
+        q = select(Order).limit(limit).offset(skip)
+
+        if user_id is not None:
+            q = q.filter(Order.user_id == user_id)
+
+        return list((await db.scalars(q)).all())
