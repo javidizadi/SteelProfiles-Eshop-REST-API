@@ -15,10 +15,12 @@ class Product(Base):
     description: Mapped[Optional[str]] = mapped_column(String(600))
     price_rial: Mapped[Optional[float]] = mapped_column(NUMERIC(20, 2))
     sub_category_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("subcategory.id"), nullable=False
+        Integer,
+        ForeignKey("subcategory.id", ondelete="SET NULL"),
+        nullable=True,
     )
     provider_id: Mapped[Optional[int]] = mapped_column(
-        Integer, ForeignKey("provider.id"), nullable=True
+        Integer, ForeignKey("provider.id", ondelete="SET NULL"), nullable=True
     )
 
     provider: Mapped["Provider"] = relationship(back_populates="products")

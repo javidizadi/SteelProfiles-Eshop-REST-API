@@ -11,9 +11,11 @@ if TYPE_CHECKING:
 
 class OrderItem(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    order_id: Mapped[int] = mapped_column(ForeignKey("order.id"))
+    order_id: Mapped[int] = mapped_column(
+        ForeignKey("order.id", ondelete="CASCADE")
+    )
     product_id: Mapped[int] = mapped_column(
-        ForeignKey("product.id"), nullable=False
+        ForeignKey("product.id", ondelete="SET NULL"), nullable=False
     )
     by_length: Mapped[bool] = mapped_column(Boolean, server_default="false")
     length_m: Mapped[Optional[float]] = mapped_column(

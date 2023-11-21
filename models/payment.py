@@ -20,7 +20,7 @@ class Payment_Status(EnumBase):
 class Payment(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     order_id: Mapped[int] = mapped_column(
-        ForeignKey("order.id"), nullable=False
+        ForeignKey("order.id", ondelete="CASCADE"), nullable=False
     )
     authority_id: Mapped[str] = mapped_column(
         UUID(as_uuid=False), nullable=False

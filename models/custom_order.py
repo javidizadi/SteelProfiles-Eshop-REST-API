@@ -18,7 +18,9 @@ if TYPE_CHECKING:
 class CustomOrder(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
-    address_id: Mapped[int] = mapped_column(ForeignKey("shipmentaddress.id"))
+    address_id: Mapped[int] = mapped_column(
+        ForeignKey("shipmentaddress.id", ondelete="SET NULL"), nullable=True
+    )
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     order_status: Mapped["Order_Status"] = mapped_column(
         Enum(Order_Status), nullable=False
