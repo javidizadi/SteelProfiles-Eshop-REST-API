@@ -21,6 +21,7 @@ class Order_Status(enum.Enum):
 
 class Order(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
     address_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey("shipmentaddress.id", ondelete="SET NULL"), nullable=True
     )
