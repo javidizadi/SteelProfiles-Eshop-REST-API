@@ -1,14 +1,7 @@
 from typing import Annotated, List
 
-from fastapi import (
-    APIRouter,
-    Body,
-    Depends,
-    HTTPException,
-    Path,
-    Query,
-    status,
-)
+from fastapi import (APIRouter, Body, Depends, HTTPException, Path, Query,
+                     status)
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import crud
@@ -34,8 +27,6 @@ async def get_active_products(
     result = await crud.product.get_multi(
         db=db, is_active_fillter=True, limit=limit, skip=offset
     )
-    if not result:
-        raise PRODUCT_NOT_FOUND
     return result
 
 
