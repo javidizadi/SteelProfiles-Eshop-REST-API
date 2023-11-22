@@ -49,7 +49,7 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         self,
         db: AsyncSession,
         *,
-        is_active_fillter: bool = False,
+        active_sub_category: bool = False,
         provider_id: Any | None = None,
         sub_category_id: Any | None = None,
         skip: int = 0,
@@ -63,7 +63,7 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         if provider_id is not None:
             q = q.filter(Product.provider_id == provider_id)
 
-        if is_active_fillter:
+        if active_sub_category:
             q = q.join(SubCategory).filter(SubCategory.is_active.__eq__(True))
 
         return list((await db.scalars(q)).all())

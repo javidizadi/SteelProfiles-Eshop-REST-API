@@ -25,9 +25,25 @@ async def get_active_products(
     Get products
     """
     result = await crud.product.get_multi(
-        db=db, is_active_fillter=True, limit=limit, skip=offset
+        db=db, active_sub_category=True, limit=limit, skip=offset
     )
     return result
+
+
+@router.get("/{provider_id}", response_model=List[schemas.Product])
+async def get_active_products_by_provider(
+    provider_id: Annotated[int, Path(gt=0)],
+    limit: Annotated[int, Query(gt=0)],
+    skip: Annotated[int, Query(gt=0)],
+    db: AsyncSession = Depends(deps.get_db),
+):
+    return await crud.product.get_multi(
+        db=db,
+        provider_id=provider_id,
+        active_sub_category=True,
+        limit=limit,
+        skip=skip,
+    )
 
 
 @router.get("/{product_id}", response_model=schemas.Product)
