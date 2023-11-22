@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Optional
 
 from pydantic import BaseModel, Field
 
@@ -21,8 +21,8 @@ class ProductUpdate(ProductBase):
 
 class ProductInDBBase(ProductBase):
     id: int
-    sub_category_id: int
-    provider_id: int
+    sub_category_id: Optional[int]
+    provider_id: Optional[int]
 
     class Config:
         from_attributes = True
