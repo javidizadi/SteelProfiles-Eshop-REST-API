@@ -81,3 +81,6 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
             obj_in.update(id_obj)
 
         return await super().update(db, db_obj=db_obj, obj_in=obj_in)
+
+
+product = CRUDProduct(Product)

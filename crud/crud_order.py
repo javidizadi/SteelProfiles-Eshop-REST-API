@@ -1,4 +1,4 @@
-from typing import Any, List, Optional
+from typing import Any, Dict, List, Optional, Union
 
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql import select
@@ -14,7 +14,7 @@ class CRUDOrder(CRUDBase[Order, OrderCreate, OrderUpdate]):
         db: AsyncSession,
         *,
         obj_in: OrderCreate,
-        user_id: int,
+        user_id: Any,
         address_id: int | None = None
     ) -> Order:
         obj = obj_in.model_dump()
@@ -26,6 +26,16 @@ class CRUDOrder(CRUDBase[Order, OrderCreate, OrderUpdate]):
         await db.commit()
         await db.refresh(obj_db)
         return obj_db
+
+    async def get(
+        self, db: AsyncSession, *, user_id: Any | None = None, id: Any
+    ) -> Optional[Order]:
+        if user_id is not None:
+            q = select(Order.id).where(Order.user_id == user_id)
+            id = await db.scalar(q)
+            if id is None:
+                return None
+        return await super().get(db, id=id)
 
     async def get_multi(
         self,
@@ -41,3 +51,23 @@ class CRUDOrder(CRUDBase[Order, OrderCreate, OrderUpdate]):
             q = q.filter(Order.user_id == user_id)
 
         return list((await db.scalars(q)).all())
+
+    async def update(
+        self,
+        db: AsyncSession,
+        *,
+        new_user_id: Any | None = None,
+        new_address_id: Any | None = None,
+        db_obj: Order,
+        obj_in: Union[OrderUpdate, Dict[str, Any]]
+    ) -> Order:
+        if isinstance(obj_in, OrderUpdate):
+            obj_in = obj_in.model_dump(exclude_unset=True)
+        if new_user_id is not None:
+            obj_in["user_id"] = new_user_id
+        if new_address_id is not None:
+            obj_in["address_id"] = new_address_id
+        return await super().update(db, db_obj=db_obj, obj_in=obj_in)
+
+
+order = CRUDOrder(Order)
