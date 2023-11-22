@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from .endpoints import login, product, provider, user
+from .endpoints import login, product, profil_specs, provider, user
 
 api_router = APIRouter()
 api_router.include_router(login.router, tags=["Login"])
@@ -10,4 +10,7 @@ api_router.include_router(
 )
 api_router.include_router(
     product.router, prefix="/products", tags=["Products"]
+)
+api_router.include_router(
+    profil_specs.router, prefix="/specs", tags=["Profil Specifications"]
 )
