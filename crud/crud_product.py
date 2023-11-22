@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Union
+from typing import Any, Dict, List, Optional, Union
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -32,6 +32,18 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         await db.commit()
         await db.refresh(obj_db)
         return obj_db
+
+    async def get(
+        self, db: AsyncSession, *, is_active_fillter: bool = False, id: Any
+    ) -> Optional[Product]:
+        if is_active_fillter:
+            id = await db.scalar(
+                select(Product.id)
+                .filter(Product.id == id)
+                .join(SubCategory)
+                .filter(SubCategory.is_active.__eq__(True))
+            )
+        return await super().get(db, id=id)
 
     async def get_multi(
         self,
