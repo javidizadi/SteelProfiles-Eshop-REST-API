@@ -26,7 +26,7 @@ class OrderItemUpdate(OrderItemCreate):
 class OrderItemInDBBase(OrderItemBase):
     id: int
     order_id: int
-    product_id: int
+    product_id: int | None
     by_length: bool
     price_rial: bool
 

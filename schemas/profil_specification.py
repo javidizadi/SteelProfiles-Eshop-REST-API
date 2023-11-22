@@ -30,7 +30,7 @@ class ProfileSpecificationUpdate(ProfileSpecificationBase):
 
 class ProfileSpecificationInDBBase(ProfileSpecificationBase):
     id: int
-    product_id: int
+    product_id: int | None
     thickness_mm: float
     length_cm: float
     width_cm: float

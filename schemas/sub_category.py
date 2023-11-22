@@ -18,6 +18,7 @@ class SubCategoryUpdate(SubCategoryBase):
 
 class SubCategoryInDBBase(SubCategoryBase):
     id: int
+    category_id: int | None
 
     class Config:
         from_attributes = True

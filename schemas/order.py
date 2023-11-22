@@ -27,7 +27,7 @@ class OrderUpdate(OrderBase):
 class OrderInDBBase(OrderBase):
     id: int
     user_id: int
-    address_id: int
+    address_id: int | None
     order_status: Order_Status
 
     class Config:
