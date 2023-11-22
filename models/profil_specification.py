@@ -12,7 +12,9 @@ if TYPE_CHECKING:
 class ProfilSpec(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     product_id: Mapped[int] = mapped_column(
-        ForeignKey("product.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("product.id", ondelete="SET NULL"),
+        unique=True,
+        nullable=True,
     )
     thickness_mm: Mapped[float] = mapped_column(NUMERIC(5, 2), nullable=False)
     length_cm: Mapped[float] = mapped_column(NUMERIC(5, 2), nullable=False)
