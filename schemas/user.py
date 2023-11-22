@@ -50,7 +50,7 @@ class UserInDBBase(UserBase):
 
 
 class User(UserInDBBase):
-    pass
+    is_superuser: bool
 
 
 class UserInDB(UserInDBBase):
