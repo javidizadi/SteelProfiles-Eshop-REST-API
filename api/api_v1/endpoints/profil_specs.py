@@ -1,21 +1,12 @@
 from typing import Annotated, List
 
-from fastapi import (
-    APIRouter,
-    Body,
-    Depends,
-    HTTPException,
-    Path,
-    Query,
-    status,
-)
+from fastapi import (APIRouter, Body, Depends, HTTPException, Path, Query,
+                     status)
 from sqlalchemy.ext.asyncio import AsyncSession
-from starlette.status import HTTP_404_NOT_FOUND
 
 import crud
 import schemas
 from api import deps
-from schemas.profil_specification import ProfileSpecificationCreate
 
 router = APIRouter()
 
