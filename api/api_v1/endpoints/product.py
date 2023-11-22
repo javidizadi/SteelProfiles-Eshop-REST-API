@@ -1,16 +1,29 @@
 from typing import Annotated, List
 
-from fastapi import APIRouter, Body, Depends, Path, Query
+from fastapi import (
+    APIRouter,
+    Body,
+    Depends,
+    HTTPException,
+    Path,
+    Query,
+    status,
+)
 from sqlalchemy.ext.asyncio import AsyncSession
 
+import crud
 import schemas
 from api import deps
 
 router = APIRouter()
 
+PRODUCT_NOT_FOUND = HTTPException(
+    status_code=status.HTTP_404_NOT_FOUND, detail="Product not found."
+)
+
 
 @router.get("/", response_model=List[schemas.Product])
-async def get_products(
+async def get_active_products(
     limit: Annotated[int, Query(ge=0)] = 100,
     offset: Annotated[int, Query(ge=0)] = 0,
     db: AsyncSession = Depends(deps.get_db),
@@ -18,18 +31,30 @@ async def get_products(
     """
     Get products
     """
-    pass
+    result = await crud.product.get_multi(
+        db=db, is_active_fillter=True, limit=limit, skip=offset
+    )
+    if not result:
+        raise PRODUCT_NOT_FOUND
+    return result
 
 
 @router.get("/{product_id}", response_model=schemas.Product)
-async def get_product_by_id(
+async def get_active_product_by_id(
     product_id: Annotated[int, Path(ge=1)],
     db: AsyncSession = Depends(deps.get_db),
 ):
     """
     Get a product by ID
     """
-    pass
+    result = await crud.product.get(
+        db=db, id=product_id, is_active_fillter=True
+    )
+
+    if not result:
+        raise PRODUCT_NOT_FOUND
+
+    return result
 
 
 @router.post(
@@ -39,14 +64,19 @@ async def get_product_by_id(
 )
 async def create_product(
     product_in: schemas.ProductCreate,
-    provider_id: Annotated[int | None, Body(gt=0)],
-    sub_category_id: Annotated[int | None, Body(gt=0)],
+    provider_id: Annotated[int | None, Body(gt=0)] = None,
+    sub_category_id: Annotated[int | None, Body(gt=0)] = None,
     db: AsyncSession = Depends(deps.get_db),
 ):
     """
     Create a product
     """
-    pass
+    return await crud.product.create(
+        db=db,
+        sub_category_id=sub_category_id,
+        provider_id=provider_id,
+        obj_in=product_in,
+    )
 
 
 @router.patch(
@@ -62,7 +92,10 @@ async def patch_product(
     """
     Patch a product by ID
     """
-    pass
+    product = await crud.product.get(db, id=product_id)
+    if not product:
+        raise PRODUCT_NOT_FOUND
+    return await crud.product.update(db=db, obj_in=product_in, db_obj=product)
 
 
 @router.delete(
@@ -77,4 +110,7 @@ async def delete_product(
     """
     Delete a product by ID
     """
-    pass
+    product = await crud.product.get(db, id=product_id)
+    if not product:
+        raise PRODUCT_NOT_FOUND
+    return await crud.product.delete(db, id=product_id)
