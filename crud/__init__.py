@@ -1,6 +1,7 @@
 from .crud_category import category  # noqa
 from .crud_custom_order import custom_order  # noqa
 from .crud_custom_order_attachment import custom_order_attachment  # noqa
+from .crud_custom_order_item import custom_order_item  # noqa
 from .crud_order import order  # noqa
 from .crud_order_item import order_item  # noqa
 from .crud_product import product  # noqa
