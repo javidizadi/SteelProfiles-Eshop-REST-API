@@ -28,7 +28,7 @@ class OrderItemInDBBase(OrderItemBase):
     order_id: int
     product_id: int | None
     by_length: bool
-    price_rial: bool
+    price_rial: float
 
     class Config:
         from_attributes = True
