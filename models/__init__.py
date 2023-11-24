@@ -6,7 +6,7 @@ from .order import Order  # noqa
 from .order_item import OrderItem  # noqa
 from .payment import Payment, Payment_Status  # noqa
 from .product import Product  # noqa
-from .profil_specification import ProfilSpec  # noqa
+from .profil_specs import ProfilSpecByBranch, ProfilSpecByLength  # noqa
 from .provider import Provider  # noqa
 from .shipment_address import ShipmentAddress  # noqa
 from .sub_category import SubCategory  # noqa
