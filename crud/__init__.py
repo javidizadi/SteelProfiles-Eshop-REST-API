@@ -5,7 +5,8 @@ from .crud_custom_order_item import custom_order_item  # noqa
 from .crud_order import order  # noqa
 from .crud_order_item import order_item  # noqa
 from .crud_product import product  # noqa
-from .crud_profil_spcefication import profil_specification  # noqa
+from .crud_profil_specs_by_branch import profil_specs_by_branch  # noqa
+from .crud_profil_specs_by_length import profil_specs_by_length  # noqa
 from .crud_provider import provider  # noqa
 from .crud_shipment_address import shipment_address  # noqa
 from .crud_sub_category import sub_category  # noqa
