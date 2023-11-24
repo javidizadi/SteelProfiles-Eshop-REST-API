@@ -4,47 +4,43 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 
 
-class ProfileSpecificationBase(BaseModel):
+class ProfilSpecsByLengthBase(BaseModel):
     thickness_mm: float | None = None
     length_cm: float | None = None
     width_cm: float | None = None
-    branch_length_m: float | None = None
-    branch_mass_kg: float | None = None
+    linear_density_kg_m: float | None = None
 
 
-class ProfileSpecificationCreate(ProfileSpecificationBase):
+class ProfilSpecsByLengthCreate(ProfilSpecsByLengthBase):
     thickness_mm: Annotated[float, Field(ge=0)]
     length_cm: Annotated[float, Field(ge=0)]
     width_cm: Annotated[float, Field(ge=0)]
-    branch_length_m: Annotated[float, Field(ge=0)]
-    branch_mass_kg: Annotated[float, Field(ge=0)]
+    linear_density_kg_m: Annotated[float, Field(ge=0)]
 
 
-class ProfileSpecificationUpdate(ProfileSpecificationBase):
+class ProfilSpecsByLengthUpdate(ProfilSpecsByLengthBase):
     thickness_mm: Annotated[float | None, Field(ge=0)] = None
     length_cm: Annotated[float | None, Field(ge=0)] = None
     width_cm: Annotated[float | None, Field(ge=0)] = None
-    branch_length_m: Annotated[float | None, Field(ge=0)] = None
-    branch_mass_kg: Annotated[float | None, Field(ge=0)] = None
+    linear_density_kg_m: Annotated[float | None, Field(ge=0)] = None
 
 
-class ProfileSpecificationInDBBase(ProfileSpecificationBase):
+class ProfilSpecsByLengthInDBBase(ProfilSpecsByLengthBase):
     id: int
     product_id: int | None
     thickness_mm: float
     length_cm: float
     width_cm: float
-    branch_length_m: float
-    branch_mass_kg: float
+    linear_density_kg_m: float
 
     class Config:
         from_attributes = True
 
 
-class ProfileSpecificationInDB(ProfileSpecificationInDBBase):
+class ProfilSpecsByLengthInDB(ProfilSpecsByLengthInDBBase):
     created_at: datetime
     updated_at: datetime
 
 
-class ProfileSpecification(ProfileSpecificationInDBBase):
+class ProfilSpecsByLength(ProfilSpecsByLengthInDBBase):
     pass
