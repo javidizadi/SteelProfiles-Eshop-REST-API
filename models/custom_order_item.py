@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Optional
 from sqlalchemy import NUMERIC, Enum, ForeignKey, Integer
 from sqlalchemy.orm import Mapped, Relationship, mapped_column
 
-from database.base_class import Base
+from database.base_class import Base, TimeAttr
 
 if TYPE_CHECKING:
     from .custom_order import CustomOrder
@@ -15,7 +15,7 @@ class ProductShape(enum.Enum):
     Circle = "circle"
 
 
-class CustomOrderItem(Base):
+class CustomOrderItem(Base, TimeAttr):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     custom_order_id: Mapped[int] = mapped_column(
         ForeignKey("custom_order.id", ondelete="CASCADE"), nullable=False

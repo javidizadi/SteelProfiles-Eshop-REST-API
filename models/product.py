@@ -3,14 +3,14 @@ from typing import TYPE_CHECKING, Optional
 from sqlalchemy import NUMERIC, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database.base_class import Base
+from database.base_class import Base, TimeAttr
 
 if TYPE_CHECKING:
     from .provider import Provider
     from .sub_category import SubCategory
 
 
-class Product(Base):
+class Product(Base, TimeAttr):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     description: Mapped[Optional[str]] = mapped_column(String(600))
     price_rial: Mapped[Optional[float]] = mapped_column(NUMERIC(20, 2))

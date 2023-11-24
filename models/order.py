@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, List, Optional
 from sqlalchemy import Enum, ForeignKey, Integer, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database.base_class import Base
+from database.base_class import Base, TimeAttr
 
 if TYPE_CHECKING:
     from .order_item import OrderItem
@@ -19,7 +19,7 @@ class Order_Status(enum.Enum):
     Canceled = "Canceled"
 
 
-class Order(Base):
+class Order(Base, TimeAttr):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
     address_id: Mapped[Optional[int]] = mapped_column(

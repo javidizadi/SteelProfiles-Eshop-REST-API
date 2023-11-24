@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import NUMERIC, ForeignKey, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database.base_class import Base
+from database.base_class import Base, TimeAttr
 
 if TYPE_CHECKING:
     from .product import Product
@@ -20,7 +20,7 @@ class ProfilSpec:
     width_cm: Mapped[float] = mapped_column(NUMERIC(5, 2), nullable=False)
 
 
-class ProfilSpecByLength(ProfilSpec, Base):
+class ProfilSpecByLength(Base, TimeAttr, ProfilSpec):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     linear_density_kg_m: Mapped[float] = mapped_column(
         NUMERIC(10, 2), nullable=False
@@ -29,7 +29,7 @@ class ProfilSpecByLength(ProfilSpec, Base):
     product: Mapped["Product"] = relationship()
 
 
-class ProfilSpecByBranch(ProfilSpec, Base):
+class ProfilSpecByBranch(Base, TimeAttr, ProfilSpec):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     branch_length_m: Mapped[float] = mapped_column(
         NUMERIC(5, 2), nullable=False

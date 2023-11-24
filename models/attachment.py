@@ -2,7 +2,7 @@ from sqlalchemy import ForeignKey, Integer, String, func
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database.base_class import Base
+from database.base_class import Base, TimeAttr
 from models.custom_order import CustomOrder
 
 
@@ -16,7 +16,7 @@ class AttachmentBase:
     )
 
 
-class CustomOrderAttachment(Base, AttachmentBase):
+class CustomOrderAttachment(Base, TimeAttr, AttachmentBase):
     custom_order_id: Mapped[int] = mapped_column(
         ForeignKey("custom_order.id", ondelete="CASCADE"), nullable=False
     )

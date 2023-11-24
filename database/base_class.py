@@ -15,6 +15,8 @@ class Base(AsyncAttrs):
     def __tablename__(cls) -> str:
         return get_table_name(cls)
 
+
+class TimeAttr:
     created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now()
     )

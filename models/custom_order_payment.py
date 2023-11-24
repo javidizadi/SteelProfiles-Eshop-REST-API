@@ -4,7 +4,7 @@ from sqlalchemy import NUMERIC, Enum, ForeignKey, Integer, String
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database.base_class import Base
+from database.base_class import Base, TimeAttr
 
 from .payment import Payment_Status
 
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from .custom_order import CustomOrder
 
 
-class CustomOrderPayment(Base):
+class CustomOrderPayment(Base, TimeAttr):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     custom_order_id: Mapped[int] = mapped_column(
         ForeignKey("custom_order.id", ondelete="CASCADE"), nullable=False

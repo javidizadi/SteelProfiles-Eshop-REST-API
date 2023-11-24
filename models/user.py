@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING, List, Optional
 from sqlalchemy import Boolean, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database.base_class import Base
+from database.base_class import Base, TimeAttr
 
 if TYPE_CHECKING:
     from .custom_order import CustomOrder
@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from .shipment_address import ShipmentAddress
 
 
-class User(Base):
+class User(Base, TimeAttr):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     full_name: Mapped[str] = mapped_column(String(200), nullable=False)
     phone: Mapped[str] = mapped_column(
