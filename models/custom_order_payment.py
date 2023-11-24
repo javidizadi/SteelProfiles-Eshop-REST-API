@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 class CustomOrderPayment(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     custom_order_id: Mapped[int] = mapped_column(
-        ForeignKey("customorder.id", ondelete="CASCADE"), nullable=False
+        ForeignKey("custom_order.id", ondelete="CASCADE"), nullable=False
     )
     authority_id: Mapped[str] = mapped_column(
         UUID(as_uuid=False), nullable=False

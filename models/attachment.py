@@ -18,7 +18,7 @@ class AttachmentBase:
 
 class CustomOrderAttachment(Base, AttachmentBase):
     custom_order_id: Mapped[int] = mapped_column(
-        ForeignKey("customorder.id", ondelete="CASCADE"), nullable=False
+        ForeignKey("custom_order.id", ondelete="CASCADE"), nullable=False
     )
 
     custom_order: Mapped["CustomOrder"] = relationship(

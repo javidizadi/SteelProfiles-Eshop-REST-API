@@ -13,7 +13,7 @@ class Base(AsyncAttrs):
 
     @declared_attr  # type: ignore
     def __tablename__(cls) -> str:
-        return cls.__name__.lower()
+        return get_table_name(cls)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now()
@@ -21,3 +21,17 @@ class Base(AsyncAttrs):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now(), onupdate=func.now()
     )
+
+
+def get_table_name(cls) -> str:
+    cls_name = cls.__name__
+    tbl_name = str()
+    tbl_name += cls_name[0].lower()
+
+    for i in range(1, len(cls_name)):
+        if cls_name[i].isupper():
+            tbl_name += "_"
+
+        tbl_name += cls_name[i].lower()
+
+    return tbl_name

@@ -16,7 +16,7 @@ class Product(Base):
     price_rial: Mapped[Optional[float]] = mapped_column(NUMERIC(20, 2))
     sub_category_id: Mapped[int] = mapped_column(
         Integer,
-        ForeignKey("subcategory.id", ondelete="SET NULL"),
+        ForeignKey("sub_category.id", ondelete="SET NULL"),
         nullable=True,
     )
     provider_id: Mapped[Optional[int]] = mapped_column(

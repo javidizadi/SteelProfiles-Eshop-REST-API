@@ -18,7 +18,7 @@ class ProductShape(enum.Enum):
 class CustomOrderItem(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     custom_order_id: Mapped[int] = mapped_column(
-        ForeignKey("customorder.id", ondelete="CASCADE"), nullable=False
+        ForeignKey("custom_order.id", ondelete="CASCADE"), nullable=False
     )
     shape: Mapped["ProductShape"] = mapped_column(
         Enum(ProductShape), nullable=False
