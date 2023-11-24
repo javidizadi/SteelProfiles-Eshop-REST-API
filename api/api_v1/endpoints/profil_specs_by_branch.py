@@ -1,7 +1,14 @@
 from typing import Annotated, List
 
-from fastapi import (APIRouter, Body, Depends, HTTPException, Path, Query,
-                     status)
+from fastapi import (
+    APIRouter,
+    Body,
+    Depends,
+    HTTPException,
+    Path,
+    Query,
+    status,
+)
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import crud
@@ -55,10 +62,10 @@ async def create_profil_spces(
     db: AsyncSession = Depends(deps.get_db),
 ):
     if product_id is not None:
-        exsting = await crud.profil_specs_by_branch.get_by_product_id(
+        existing = await crud.profil_specs_by_branch.get_by_product_id(
             db=db, product_id=product_id
         )
-        if exsting:
+        if existing:
             raise _ALREADY_EXISTS
     return await crud.profil_specs_by_branch.create(
         db=db, product_id=product_id, obj_in=profil_specification_in

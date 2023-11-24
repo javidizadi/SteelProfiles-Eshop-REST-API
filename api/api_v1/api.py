@@ -1,8 +1,13 @@
 from fastapi import APIRouter
 
-from .endpoints import (login, order, product,
-                        profil_specs_by_branch, profil_specs_by_length,
-                        provider, user)
+from .endpoints import (
+    login,
+    product,
+    profil_specs_by_branch,
+    profil_specs_by_length,
+    provider,
+    user,
+)
 
 api_router = APIRouter()
 api_router.include_router(login.router, tags=["Login"])
@@ -16,11 +21,11 @@ api_router.include_router(
 api_router.include_router(
     profil_specs_by_length.router,
     prefix="/specs-length",
-    tags=["Profil specifications by lengh"],
+    tags=["Profil specs by length"],
 )
 api_router.include_router(
     profil_specs_by_branch.router,
     prefix="/specs-branch",
-    tags=["Profil specifications by branch"],
+    tags=["Profil specs by branch"],
 )
 api_router.include_router(order.router, prefix="/orders", tags=["Orders"])
