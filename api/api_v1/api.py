@@ -28,4 +28,4 @@ api_router.include_router(
     prefix="/specs-branch",
     tags=["Profil specs by branch"],
 )
-api_router.include_router(order.router, prefix="/orders", tags=["Orders"])
+# api_router.include_router(order.router, prefix="/orders", tags=["Orders"])
