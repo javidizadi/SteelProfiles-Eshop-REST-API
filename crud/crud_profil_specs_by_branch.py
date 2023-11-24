@@ -1,13 +1,12 @@
 from typing import Any, Dict, Optional, Union
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from crud.base import CRUDBase
 from models.profil_specs import ProfilSpecByBranch
-from schemas.profil_specs_by_branch import (
-    ProfilSpecsByBranchCreate,
-    ProfilSpecsByBranchUpdate,
-)
+from schemas.profil_specs_by_branch import (ProfilSpecsByBranchCreate,
+                                            ProfilSpecsByBranchUpdate)
 
 
 class CRUDProfilSpecsByBranch(
@@ -17,10 +16,16 @@ class CRUDProfilSpecsByBranch(
         ProfilSpecsByBranchUpdate,
     ]
 ):
-    async def get(
-        self, db: AsyncSession, *, id: Any
+    async def get_by_product_id(
+        self, db: AsyncSession, *, product_id: Any
     ) -> Optional[ProfilSpecByBranch]:
-        return await super().get(db, id=id)
+        q = select(ProfilSpecByBranch.id).where(
+            ProfilSpecByBranch.product_id == product_id
+        )
+        id = await db.scalar(q)
+        if not id:
+            return None
+        return await self.get(db=db, id=id)
 
     async def create(
         self,
