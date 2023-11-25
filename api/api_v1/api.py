@@ -8,6 +8,7 @@ from .endpoints import (
     provider,
     user,
 )
+from .endpoints.frontend_views import profil_by_branch
 
 api_router = APIRouter()
 api_router.include_router(login.router, tags=["Login"])
@@ -29,3 +30,8 @@ api_router.include_router(
     tags=["Profil specs by branch"],
 )
 # api_router.include_router(order.router, prefix="/orders", tags=["Orders"])
+api_router.include_router(
+    profil_by_branch.router,
+    prefix="/profil-specs-branch",
+    tags=["Product by branch view"],
+)
