@@ -11,13 +11,7 @@ from database.base_class import Base
 # access to the values within the .ini file in use.
 config = context.config
 
-db_url = f"postgresql://\
-{envConfig('DB_USERNAME')}:\
-{envConfig('DB_PASSWORD')}@\
-{envConfig('DB_IP')}:\
-{envConfig('DB_PORT')}/\
-{envConfig('DB_NAME')}"
-
+db_url = str(envConfig("ALEMBIC_DB_URL"))
 config.set_main_option("sqlalchemy.url", db_url)
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
