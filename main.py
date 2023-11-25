@@ -17,7 +17,7 @@ async def lifespan(app: FastAPI):
 _ORIGINS = ["barmanahan.ir"]
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None)
 
 app.add_middleware(
     CORSMiddleware,
