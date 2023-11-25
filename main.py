@@ -14,9 +14,7 @@ async def lifespan(app: FastAPI):
     await engine.dispose()
 
 
-_ORIGINS = [
-   "*"
-]
+_ORIGINS = ["barmanahan.ir"]
 
 
 app = FastAPI(lifespan=lifespan)
