@@ -30,3 +30,9 @@ class ProfilByBranchView(Base, ProfilView):
 
 class ProfilByLengthView(Base, ProfilView):
     product_id: Mapped[int] = mapped_column(primary_key=True)
+    linear_density_kg_m: Mapped[float] = mapped_column(
+        NUMERIC(10, 2), nullable=False
+    )
+    price_by_one_kg_rial: Mapped[Optional[float]] = mapped_column(
+        NUMERIC(20, 2)
+    )
