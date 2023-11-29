@@ -44,9 +44,6 @@ async def login_access_token(
         raise HTTPException(
             status_code=400, detail="Incorrect phone or password."
         )
-    elif not crud.user.is_active(user):
-        raise HTTPException(status_code=400, detail="Inactive user.")
-
     return schemas.Token(
         access_token=security.create_jwt(user.id), token_type="bearer"
     )
