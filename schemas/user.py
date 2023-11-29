@@ -35,7 +35,7 @@ class UserCreate(UserBase):
         return v
 
 
-class UserUpdate(UserBase):
+class UserUpdate(UserCreate):
     password: Optional[str] = None
     phone: Annotated[Optional[str], Field(pattern=PHONE_REGEX)] = None
     email: Annotated[Optional[EmailStr], Field(max_length=100)] = None
@@ -51,6 +51,7 @@ class UserInDBBase(UserBase):
 
 class User(UserInDBBase):
     is_superuser: bool
+    is_active: bool
 
 
 class UserInDB(UserInDBBase):
