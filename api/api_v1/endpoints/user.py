@@ -15,7 +15,7 @@ USER_ID_TYPE = Annotated[int, Path(ge=0)]
 
 @router.get("/me", response_model=schemas.User)
 def read_user_me(
-    current_user: models.User = Depends(deps.get_current_active_user),
+    current_user: models.User = Depends(deps.get_current_user),
 ) -> Any:
     """
     Get current user.
