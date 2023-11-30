@@ -14,19 +14,15 @@ async def lifespan(app: FastAPI):
     await engine.dispose()
 
 
-_ORIGINS = ["*"]
-
-
 app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_ORIGINS,
+    allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-PROJECT_NAME = settings.PROJECT_NAME
 
 app.include_router(api.api_router, prefix=f"/{settings.API_VERSION}")
