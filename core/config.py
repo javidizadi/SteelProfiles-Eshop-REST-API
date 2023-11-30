@@ -18,9 +18,8 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int
 
 
-_DB_URL = (
-    "**REMOVED**"
-)
+_DB_URL = "postgresql://root:yXQ5ODekaTHYFpVlwUmgaxzI@finn.iran.liara.ir:30620\
+/barmanahan"
 
 settings = Settings(
     PROJECT_NAME="**REMOVED**",
@@ -29,9 +28,7 @@ settings = Settings(
     SQL_ALCHEMY_DB_URL=PostgresDsn(
         _DB_URL.replace("postgresql", "postgresql+asyncpg", 1)
     ),
-    REDIS_URL=RedisDsn(
-        "**REMOVED**"
-    ),
+    REDIS_URL=RedisDsn("redis://127.0.0.1:6379/0"),
     S3_STORAGE_ENDPOINT=AnyHttpUrl(url="**REMOVED**"),
     S3_STORAGE_ACCESS_KEY="**REMOVED**",
     S3_STORAGE_SECRET_KEY=SecretStr(
