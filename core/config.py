@@ -5,6 +5,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     PROJECT_NAME: str
     API_VERSION: str
+    CORS_ORIGINS: list[str]
     ALEMBIC_DB_URL: PostgresDsn
     SQL_ALCHEMY_DB_URL: PostgresDsn
     REDIS_URL: RedisDsn
@@ -23,6 +24,7 @@ _DB_URL = "**REMOVED**"
 settings = Settings(
     PROJECT_NAME="**REMOVED**",
     API_VERSION="v1",
+    CORS_ORIGINS=["**REMOVED**"],
     ALEMBIC_DB_URL=PostgresDsn(_DB_URL),
     SQL_ALCHEMY_DB_URL=PostgresDsn(
         _DB_URL.replace("postgresql", "postgresql+asyncpg", 1)
