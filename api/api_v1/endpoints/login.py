@@ -1,7 +1,6 @@
 from typing import Annotated, Any
 
-from decouple import config
-from fastapi import APIRouter, Body, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Body, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel
 from pydantic.fields import Field
@@ -12,13 +11,14 @@ import models
 import schemas
 from api import deps
 from core import security
+from core.config import settings
 from schemas.user import PHONE_REGEX, STRONG_PASSWORD_REGEX
 from utils import sms_api
 from utils.otp import OTP_LENGTH, generate_otp, otp_exists, verify_otp
 
 router = APIRouter()
 
-PROJECT_NAME = str(config("PROJECT_NAME"))
+PROJECT_NAME = settings.PROJECT_NAME
 
 # TODO : TEMP for TEST
 # OTP_SMS_TEMPLATE = f"""
