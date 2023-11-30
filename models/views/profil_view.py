@@ -33,6 +33,4 @@ class ProfilByLengthView(Base, ProfilView):
     linear_density_kg_m: Mapped[float] = mapped_column(
         NUMERIC(10, 2), nullable=False
     )
-    price_by_one_kg_rial: Mapped[Optional[float]] = mapped_column(
-        NUMERIC(20, 2)
-    )
+    price_each_m_rial: Mapped[Optional[float]] = mapped_column(NUMERIC(20, 2))
