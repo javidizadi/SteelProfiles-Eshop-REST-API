@@ -3,6 +3,8 @@ from typing import Annotated, Any
 from decouple import config
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, status
 from fastapi.security import OAuth2PasswordRequestForm
+from pydantic import BaseModel
+from pydantic.fields import Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import crud
@@ -75,28 +77,33 @@ async def login_otp(
         )
 
 
+class OTPRequestIn(BaseModel):
+    phone: Annotated[str, Field(pattern=PHONE_REGEX)]
+
+
 @router.post("/otp-request")
 async def otp_request(
-    phone: Annotated[str, Query(pattern=PHONE_REGEX)],
+    body: OTPRequestIn,
     db: AsyncSession = Depends(deps.get_db),
 ):
     """
     Request for OTP code
     """
-    user = await crud.user.get_by_phone(db=db, phone=phone)
+    user = await crud.user.get_by_phone(db=db, phone=body.phone)
     if not user:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="User not found.",
         )
-    if await otp_exists(phone):
+    if await otp_exists(body.phone):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="OTP code already sent.",
         )
-    otp_code = await generate_otp(phone)
+    otp_code = await generate_otp(body.phone)
     sms_api.send(
-        phone=phone, content=OTP_SMS_TEMPLATE.replace("otp_code", otp_code)
+        phone=body.phone,
+        content=OTP_SMS_TEMPLATE.replace("otp_code", otp_code),
     )
     # TODO review after create API
     return "OTP code sent successfully."
