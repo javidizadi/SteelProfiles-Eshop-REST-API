@@ -18,9 +18,7 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int
 
 
-_DB_URL = (
-    "**REMOVED**"
-)
+_DB_URL = "**REMOVED**"
 
 settings = Settings(
     PROJECT_NAME="**REMOVED**",
