@@ -1,21 +1,16 @@
 from secrets import choice
 from string import digits
 
-from decouple import config
 from redis import asyncio as aioredis
 
-_REDIS_HOST = str(config("REDIS_HOST"))
-_REDIS_PORT = int(config("REDIS_PORT"))
-_REDIS_OTP_DB_NUM = int(config("REDIS_OTP_DB_NUM"))
+from core.config import settings
 
 OTP_LENGTH = 6
 _DEFAULT_OTP_EXPIRE_PERIOD_SEC = 300
 
 
-_client = aioredis.StrictRedis(
-    host=_REDIS_HOST,
-    port=_REDIS_PORT,
-    db=_REDIS_OTP_DB_NUM,
+_client = aioredis.from_url(
+    url=settings.REDIS_URL.__str__(),
     decode_responses=True,
 )
 

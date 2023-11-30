@@ -1,6 +1,5 @@
 from typing import AsyncGenerator
 
-from decouple import config
 from fastapi import Depends, Header, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
@@ -10,14 +9,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import crud
 import models
 import schemas
+from core.config import settings
 from core.security import ALGORITHM
 from database.session import AsyncSessionLocal
 
-MAX_UPLOAD_SIZE_MB = int(config("MAX_UPLOAD_SIZE_MB"))
-_JWT_SECRET = str(config("JWT_SECRET"))
+MAX_UPLOAD_SIZE_MB = settings.MAX_UPLOAD_SIZE_MB
+_JWT_SECRET = settings.JWT_SECRET.get_secret_value()
 
 reusable_oauth2 = OAuth2PasswordBearer(
-    tokenUrl=f"/{config('API_VERSION')}/login/access-token"
+    tokenUrl=f"/{settings.API_VERSION}/login/access-token"
 )
 
 
