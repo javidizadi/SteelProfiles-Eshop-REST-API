@@ -1,0 +1,49 @@
+from pydantic import AnyHttpUrl, PostgresDsn, RedisDsn, SecretStr
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    PROJECT_NAME: str
+    API_VERSION: str
+    ALEMBIC_DB_URL: PostgresDsn
+    SQL_ALCHEMY_DB_URL: PostgresDsn
+    REDIS_URL: RedisDsn
+    S3_STORAGE_ENDPOINT: AnyHttpUrl
+    S3_STORAGE_ACCESS_KEY: str
+    S3_STORAGE_SECRET_KEY: SecretStr
+    S3_ATTACHMENT_BUCKET_NAME: str
+    S3_URL_EXP_HOURS: float
+    JWT_SECRET: SecretStr
+    DEFAULT_JWT_EXP_MIN: float
+    MAX_UPLOAD_SIZE_MB: int
+
+
+_DB_URL = (
+    "**REMOVED**"
+)
+
+settings = Settings(
+    PROJECT_NAME="**REMOVED**",
+    API_VERSION="v1",
+    ALEMBIC_DB_URL=PostgresDsn(_DB_URL),
+    SQL_ALCHEMY_DB_URL=PostgresDsn(
+        _DB_URL.replace("postgresql", "postgresql+asyncpg", 1)
+    ),
+    REDIS_URL=RedisDsn(
+        "**REMOVED**"
+    ),
+    S3_STORAGE_ENDPOINT=AnyHttpUrl(url="**REMOVED**"),
+    S3_STORAGE_ACCESS_KEY="**REMOVED**",
+    S3_STORAGE_SECRET_KEY=SecretStr(
+        secret_value="**REMOVED**"
+    ),
+    S3_ATTACHMENT_BUCKET_NAME="**REMOVED**",
+    S3_URL_EXP_HOURS=2,
+    JWT_SECRET=SecretStr(
+        secret_value=(
+            "**REMOVED**"
+        )
+    ),
+    DEFAULT_JWT_EXP_MIN=500,
+    MAX_UPLOAD_SIZE_MB=50,
+)

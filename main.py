@@ -1,10 +1,10 @@
 from contextlib import asynccontextmanager
 
-from decouple import config
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 import api.api_v1.api as api
+from core.config import settings
 from database.session import engine
 
 
@@ -27,6 +27,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-PROJECT_NAME = str(config("PROJECT_NAME"))
+PROJECT_NAME = settings.PROJECT_NAME
 
-app.include_router(api.api_router, prefix=f"/{config('API_VERSION')}")
+app.include_router(api.api_router, prefix=f"/{settings.API_VERSION}")

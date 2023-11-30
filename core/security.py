@@ -1,13 +1,12 @@
 from datetime import datetime, timedelta
 from typing import Any, Union
 
-from decouple import config
 from jose.jwt import encode
 from passlib.context import CryptContext
 
+from core.config import settings
+
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
-_JWT_SECRET = str(config("JWT_SECRET"))
-_DEFAULT_JWT_PERIOD_MIN = int(config("DEFAULT_JWT_PERIOD_MIN"))
 ALGORITHM = "HS256"
 
 
@@ -21,7 +20,11 @@ def verify_password(plain_password: str, password_hash: str) -> bool:
 
 def create_jwt(sub: Union[str, Any], expire_delta: timedelta | None = None):
     if expire_delta is None:
-        expire_delta = timedelta(minutes=_DEFAULT_JWT_PERIOD_MIN)
+        expire_delta = timedelta(minutes=settings.DEFAULT_JWT_EXP_MIN)
 
     claims = {"sub": str(sub), "exp": datetime.utcnow() + expire_delta}
-    return encode(claims=claims, key=str(_JWT_SECRET), algorithm=ALGORITHM)
+    return encode(
+        claims=claims,
+        key=settings.JWT_SECRET.get_secret_value(),
+        algorithm=ALGORITHM,
+    )

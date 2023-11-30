@@ -5,14 +5,11 @@ from typing import List
 
 import boto3
 from botocore.exceptions import ClientError
-from decouple import config
 from pydantic import BaseModel
 
-_ENDPOINT = str(config("S3_STORAGE_ENDPOINT"))
-_ACCESS_KEY = str(config("S3_STORAGE_ACCESS_KEY"))
-_SECRET = str(config("S3_STORAGE_SECRET_KEY"))
-_BUCKET = str(config("S3_ATTACHMENT_BUCKET_NAME"))
-_URL_EXP_HOURS = int(config("S3_URL_EXP_HOURS"))
+from core.config import settings
+
+_URL_EXP_SEC = settings.S3_URL_EXP_HOURS * 60 * 60
 
 
 class FileInStorageInfo(BaseModel):
@@ -25,9 +22,11 @@ class FileManager:
     def connect(self):
         self._client = boto3.client(
             "s3",
-            endpoint_url=_ENDPOINT,
-            aws_access_key_id=_ACCESS_KEY,
-            aws_secret_access_key=_SECRET,
+            endpoint_url=settings.S3_STORAGE_ENDPOINT,
+            aws_access_key_id=settings.S3_STORAGE_ACCESS_KEY,
+            aws_secret_access_key=(
+                settings.S3_STORAGE_SECRET_KEY.get_secret_value(),
+            ),
         )
 
     def disconnect(self):
@@ -35,7 +34,9 @@ class FileManager:
 
     def send_file(self, file: FileIO, file_name: str) -> bool:
         try:
-            self._client.upload_fileobj(file, _BUCKET, file_name)
+            self._client.upload_fileobj(
+                file, settings.S3_ATTACHMENT_BUCKET_NAME, file_name
+            )
         except ClientError as e:
             loggerError(e)
             return False
@@ -43,7 +44,11 @@ class FileManager:
 
     def get_list_of_files(self) -> List[FileInStorageInfo]:
         info_list = []
-        res = dict(self._client.list_objects(Bucket=_BUCKET))
+        res = dict(
+            self._client.list_objects(
+                Bucket=settings.S3_ATTACHMENT_BUCKET_NAME
+            )
+        )
         for info in res["Contents"]:
             info_list.append(
                 FileInStorageInfo(
@@ -58,8 +63,11 @@ class FileManager:
         try:
             pre_signed_url = self._client.generate_presigned_url(
                 "get_object",
-                Params={"Bucket": _BUCKET, "Key": file_name},
-                ExpiresIn=_URL_EXP_HOURS * 60 * 60,
+                Params={
+                    "Bucket": settings.S3_ATTACHMENT_BUCKET_NAME,
+                    "Key": file_name,
+                },
+                ExpiresIn=_URL_EXP_SEC,
             )
         except ClientError as e:
             loggerError(e)
