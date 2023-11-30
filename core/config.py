@@ -30,7 +30,7 @@ settings = Settings(
         _DB_URL.replace("postgresql", "postgresql+asyncpg", 1)
     ),
     REDIS_URL=RedisDsn(
-        "**REMOVED**"
+        "redis://:0Gh5JrtMoZgLGNAS0YgisX3d@barmanahan-redis:6379/0"
     ),
     S3_STORAGE_ENDPOINT=AnyHttpUrl(url="**REMOVED**"),
     S3_STORAGE_ACCESS_KEY="**REMOVED**",
