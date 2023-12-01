@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     JWT_SECRET: SecretStr
     DEFAULT_JWT_EXP_MIN: float
     MAX_UPLOAD_SIZE_MB: int
+    SMS_API_KEY: SecretStr
+    SMS_OTP_TEMPLATE_NAME: str
 
 
 _DB_URL = "**REMOVED**"
@@ -46,4 +48,8 @@ settings = Settings(
     ),
     DEFAULT_JWT_EXP_MIN=500,
     MAX_UPLOAD_SIZE_MB=50,
+    SMS_API_KEY=SecretStr(
+        secret_value="**REMOVED**"
+    ),
+    SMS_OTP_TEMPLATE_NAME="**REMOVED**",
 )
