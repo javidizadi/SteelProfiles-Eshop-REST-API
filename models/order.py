@@ -6,6 +6,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base, TimeAttr
 
+from .payment import order_payment
+
 if TYPE_CHECKING:
     from .order_item import OrderItem
     from .payment import Payment
@@ -31,7 +33,7 @@ class Order(Base, TimeAttr):
         Enum(Order_Status), nullable=False
     )
 
-    payments: Mapped[List["Payment"]] = relationship(back_populates="order")
+    payments: Mapped[List["Payment"]] = relationship(secondary=order_payment)
     order_items: Mapped[List["OrderItem"]] = relationship(
         back_populates="order"
     )
