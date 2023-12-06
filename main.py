@@ -6,11 +6,16 @@ from fastapi.middleware.cors import CORSMiddleware
 import api.api_v1.api as api
 from core.config import settings
 from database.session import engine
+from utils.otp import OTPDBService
+
+otp_db_service = OTPDBService(settings.REDIS_OTP_URL)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    otp_db_service.connect()
     yield
+    await otp_db_service.close()
     await engine.dispose()
 
 

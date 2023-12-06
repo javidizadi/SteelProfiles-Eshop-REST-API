@@ -12,9 +12,10 @@ import schemas
 from api import deps
 from core import security
 from core.config import settings
+from main import otp_db_service
 from schemas.user import PHONE_REGEX, STRONG_PASSWORD_REGEX
 from utils import sms_api
-from utils.otp import OTP_LENGTH, generate_otp, otp_exists, verify_otp
+from utils.otp import OTP_LENGTH
 
 router = APIRouter()
 
@@ -60,7 +61,7 @@ async def login_otp(
     """
     Login using OTP
     """
-    if await verify_otp(key=phone, otp=otp):
+    if await otp_db_service.verify_otp(key=phone, otp=otp):
         user = await crud.user.get_by_phone(db=db, phone=phone)
         if not user:
             raise HTTPException(
@@ -95,12 +96,12 @@ async def otp_request(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="User not found.",
         )
-    if await otp_exists(body.phone):
+    if await otp_db_service.otp_exists(body.phone):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="OTP code already sent.",
         )
-    otp_code = await generate_otp(body.phone)
+    otp_code = await otp_db_service.generate_otp(body.phone)
     sms_api.send(
         phone=body.phone,
         content=OTP_SMS_TEMPLATE.replace("otp_code", otp_code),
@@ -118,7 +119,7 @@ async def active_account(
     """
     Active account using OTP
     """
-    if await verify_otp(key=phone, otp=otp):
+    if await otp_db_service.verify_otp(key=phone, otp=otp):
         user = await crud.user.get_by_phone(db=db, phone=phone)
         if not user:
             raise HTTPException(
@@ -154,7 +155,7 @@ async def reset_password(
             detail="Your password is not strong enough.",
         )
 
-    if await verify_otp(phone, otp_code):
+    if await otp_db_service.verify_otp(phone, otp_code):
         current_user = await crud.user.get_by_phone(db=db, phone=phone)
         if current_user:
             await crud.user.update(

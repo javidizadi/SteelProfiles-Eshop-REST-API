@@ -8,7 +8,8 @@ class Settings(BaseSettings):
     CORS_ORIGINS: list[str]
     ALEMBIC_DB_URL: PostgresDsn
     SQL_ALCHEMY_DB_URL: PostgresDsn
-    REDIS_URL: RedisDsn
+    REDIS_OTP_URL: RedisDsn
+    REDIS_CART_URL: RedisDsn
     S3_STORAGE_ENDPOINT: AnyHttpUrl
     S3_STORAGE_ACCESS_KEY: str
     S3_STORAGE_SECRET_KEY: SecretStr
@@ -22,6 +23,7 @@ class Settings(BaseSettings):
 
 
 _DB_URL = "**REMOVED**"
+_REDIS_BASE_URL = "**REMOVED**"
 
 settings = Settings(
     PROJECT_NAME="**REMOVED**",
@@ -31,9 +33,8 @@ settings = Settings(
     SQL_ALCHEMY_DB_URL=PostgresDsn(
         _DB_URL.replace("postgresql", "postgresql+asyncpg", 1)
     ),
-    REDIS_URL=RedisDsn(
-        "**REMOVED**"
-    ),
+    REDIS_OTP_URL=RedisDsn(url=_REDIS_BASE_URL + "0"),
+    REDIS_CART_URL=RedisDsn(url=_REDIS_BASE_URL + "1"),
     S3_STORAGE_ENDPOINT=AnyHttpUrl(url="**REMOVED**"),
     S3_STORAGE_ACCESS_KEY="**REMOVED**",
     S3_STORAGE_SECRET_KEY=SecretStr(
