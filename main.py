@@ -6,9 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import api.api_v1.api as api
 from core.config import settings
 from database.session import engine
-from utils.otp import OTPDBService
-
-otp_db_service = OTPDBService(settings.REDIS_OTP_URL)
+from utils.otp import otp_db_service
 
 
 @asynccontextmanager

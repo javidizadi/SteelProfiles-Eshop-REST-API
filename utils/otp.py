@@ -4,6 +4,8 @@ from string import digits
 from pydantic import RedisDsn
 from redis import asyncio as aioredis
 
+from core.config import settings
+
 OTP_LENGTH = 6
 _DEFAULT_OTP_EXPIRE_PERIOD_SEC = 300
 
@@ -40,3 +42,6 @@ class OTPDBService:
     async def otp_exists(self, key: str) -> bool:
         count = await self._client.exists(key)
         return count == 1
+
+
+otp_db_service = OTPDBService(settings.REDIS_OTP_URL)

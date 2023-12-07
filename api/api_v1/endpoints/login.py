@@ -12,10 +12,9 @@ import schemas
 from api import deps
 from core import security
 from core.config import settings
-from main import otp_db_service
 from schemas.user import PHONE_REGEX, STRONG_PASSWORD_REGEX
 from utils import sms_api
-from utils.otp import OTP_LENGTH
+from utils.otp import OTP_LENGTH, otp_db_service
 
 router = APIRouter()
 
