@@ -33,4 +33,4 @@ class User(Base, TimeAttr):
     addresses: Mapped[List["ShipmentAddress"]] = relationship(
         back_populates="user"
     )
-    payments: Mapped[List["Payment"]] = relationship(backref="user")
+    payments: Mapped[List["Payment"]] = relationship(back_populates="user")

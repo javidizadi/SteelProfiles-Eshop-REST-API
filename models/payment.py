@@ -44,4 +44,4 @@ class Payment(Base, TimeAttr):
         Enum(Payment_Status), server_default="Pending", nullable=False
     )
 
-    user: Mapped["User"] = relationship(backref="payments")
+    user: Mapped["User"] = relationship(back_populates="payments")
