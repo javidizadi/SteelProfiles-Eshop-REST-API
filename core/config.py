@@ -25,10 +25,11 @@ class Settings(BaseSettings):
 _DB_URL = "**REMOVED**"
 _REDIS_BASE_URL = "**REMOVED**"
 
+
 settings = Settings(
     PROJECT_NAME="**REMOVED**",
     API_VERSION="v1",
-    CORS_ORIGINS=["**REMOVED**"],
+    CORS_ORIGINS=["*"],
     ALEMBIC_DB_URL=PostgresDsn(_DB_URL),
     SQL_ALCHEMY_DB_URL=PostgresDsn(
         _DB_URL.replace("postgresql", "postgresql+asyncpg", 1)
