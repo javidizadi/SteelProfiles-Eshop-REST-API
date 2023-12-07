@@ -1,5 +1,7 @@
 from fastapi import APIRouter
 
+from api.api_v1.endpoints import statistics
+
 from .endpoints import (
     cart,
     login,
@@ -42,3 +44,6 @@ api_router.include_router(
     tags=["Product by length view"],
 )
 api_router.include_router(cart.router, prefix="/cart", tags=["Cart"])
+api_router.include_router(
+    statistics.router, prefix="/statistics", tags=["Statistics"]
+)
