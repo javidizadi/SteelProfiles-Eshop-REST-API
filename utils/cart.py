@@ -68,20 +68,9 @@ class CartService:
         return bool(result)
 
     async def rem_cart_item(self, user_id: Any, product_id: int) -> bool:
-        result = await self._client.hdel(  # type: ignore
+        return await self._client.hdel(  # type: ignore
             cart_hash(user_id), cart_item_hash(product_id)  # type: ignore
         )
-        if not result:
-            return False
-
-        cart = await self.get_cart(user_id=user_id)
-        if not cart:
-            return False
-
-        if not cart.items:
-            return await self.remove_cart(user_id)
-
-        return bool(result)
 
     async def update_cart_item(
         self, user_id: Any, product_id: int, changed_item: CartItemUpdate
