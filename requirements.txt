@@ -3,6 +3,7 @@ alembic==1.12.1
 asyncpg==0.29.0 
 boto3==1.33.2
 fastapi[all]==0.104.1
+kavenegar==1.1.2
 passlib[argon2]==1.7.4
 psycopg2-binary==2.9.9
 pydantic==2.5.0
