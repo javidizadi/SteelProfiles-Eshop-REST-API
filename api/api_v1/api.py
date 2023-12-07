@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from .endpoints import (
+    cart,
     login,
     product,
     profil_specs_by_branch,
@@ -40,3 +41,4 @@ api_router.include_router(
     prefix="/profil-specs-length",
     tags=["Product by length view"],
 )
+api_router.include_router(cart.router, prefix="/cart", tags=["Cart"])

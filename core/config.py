@@ -8,7 +8,8 @@ class Settings(BaseSettings):
     CORS_ORIGINS: list[str]
     ALEMBIC_DB_URL: PostgresDsn
     SQL_ALCHEMY_DB_URL: PostgresDsn
-    REDIS_URL: RedisDsn
+    REDIS_OTP_URL: RedisDsn
+    REDIS_CART_URL: RedisDsn
     S3_STORAGE_ENDPOINT: AnyHttpUrl
     S3_STORAGE_ACCESS_KEY: str
     S3_STORAGE_SECRET_KEY: SecretStr
@@ -17,10 +18,13 @@ class Settings(BaseSettings):
     JWT_SECRET: SecretStr
     DEFAULT_JWT_EXP_MIN: float
     MAX_UPLOAD_SIZE_MB: int
+    SMS_API_KEY: SecretStr
+    SMS_OTP_TEMPLATE_NAME: str
 
 
-_DB_URL = "postgresql://root:yXQ5ODekaTHYFpVlwUmgaxzI@finn.iran.liara.ir:30620\
-/barmanahan"
+_DB_URL = "**REMOVED**"
+_REDIS_BASE_URL = "**REMOVED**"
+
 
 settings = Settings(
     PROJECT_NAME="**REMOVED**",
@@ -30,7 +34,8 @@ settings = Settings(
     SQL_ALCHEMY_DB_URL=PostgresDsn(
         _DB_URL.replace("postgresql", "postgresql+asyncpg", 1)
     ),
-    REDIS_URL=RedisDsn("redis://127.0.0.1:6379/0"),
+    REDIS_OTP_URL=RedisDsn(url=_REDIS_BASE_URL + "0"),
+    REDIS_CART_URL=RedisDsn(url=_REDIS_BASE_URL + "1"),
     S3_STORAGE_ENDPOINT=AnyHttpUrl(url="**REMOVED**"),
     S3_STORAGE_ACCESS_KEY="**REMOVED**",
     S3_STORAGE_SECRET_KEY=SecretStr(
@@ -45,4 +50,8 @@ settings = Settings(
     ),
     DEFAULT_JWT_EXP_MIN=500,
     MAX_UPLOAD_SIZE_MB=50,
+    SMS_API_KEY=SecretStr(
+        secret_value="**REMOVED**"
+    ),
+    SMS_OTP_TEMPLATE_NAME="**REMOVED**",
 )

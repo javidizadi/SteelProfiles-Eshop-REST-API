@@ -8,6 +8,7 @@ from database.base_class import Base, TimeAttr
 if TYPE_CHECKING:
     from .custom_order import CustomOrder
     from .order import Order
+    from .payment import Payment
     from .shipment_address import ShipmentAddress
 
 
@@ -32,3 +33,4 @@ class User(Base, TimeAttr):
     addresses: Mapped[List["ShipmentAddress"]] = relationship(
         back_populates="user"
     )
+    payments: Mapped[List["Payment"]] = relationship(back_populates="user")

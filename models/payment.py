@@ -1,35 +1,47 @@
 from enum import Enum as EnumBase
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import NUMERIC, Enum, ForeignKey, Integer, String
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import CHAR, NUMERIC, Column, Enum, ForeignKey, Table
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base, TimeAttr
 
 if TYPE_CHECKING:
-    from .order import Order
+    from .user import User
 
 
 class Payment_Status(EnumBase):
     Pending = "pending"
     Done = "done"
-    Error = "error"
+    Unsuccessful = "unsuccessful"
+
+
+order_payment = Table(
+    "order_payment",
+    Base.metadata,  # type: ignore
+    Column("payment_id", ForeignKey("payment.id")),
+    Column("order_id", ForeignKey("order.id")),
+)
+
+custom_order_payment = Table(
+    "custom_order_payment",
+    Base.metadata,  # type: ignore
+    Column("payment_id", ForeignKey("payment.id")),
+    Column("custom_order_id", ForeignKey("custom_order.id")),
+)
 
 
 class Payment(Base, TimeAttr):
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    order_id: Mapped[int] = mapped_column(
-        ForeignKey("order.id", ondelete="CASCADE"), nullable=False
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
+    ref_id: Mapped[Optional[str]] = mapped_column(CHAR(50), nullable=True)
+    amount: Mapped[float] = mapped_column(NUMERIC(30, 2), nullable=False)
+    card_num_masked: Mapped[Optional[str]] = mapped_column(
+        CHAR(16), nullable=False
     )
-    authority_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), nullable=False
-    )
-    amount_toman: Mapped[float] = mapped_column(NUMERIC(20, 2), nullable=False)
-    ref_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
-    status_code: Mapped[int] = mapped_column(Integer, nullable=False)
-    payment_status: Mapped[Payment_Status] = mapped_column(
-        Enum(Payment_Status), server_default="Pending"
+    card_num_hash: Mapped[Optional[str]]
+    status: Mapped[Payment_Status] = mapped_column(
+        Enum(Payment_Status), server_default="Pending", nullable=False
     )
 
-    order: Mapped["Order"] = relationship(back_populates="payments")
+    user: Mapped["User"] = relationship(back_populates="payments")

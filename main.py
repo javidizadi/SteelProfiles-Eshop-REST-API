@@ -6,11 +6,17 @@ from fastapi.middleware.cors import CORSMiddleware
 import api.api_v1.api as api
 from core.config import settings
 from database.session import engine
+from utils.cart import cart_service
+from utils.otp import otp_db_service
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    cart_service.connect()
+    otp_db_service.connect()
     yield
+    await otp_db_service.close()
+    await cart_service.close()
     await engine.dispose()
 
 
