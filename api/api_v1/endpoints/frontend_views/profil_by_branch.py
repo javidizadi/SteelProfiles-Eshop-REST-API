@@ -1,6 +1,6 @@
 from typing import Annotated, List
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Path, Query
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -30,3 +30,11 @@ async def get_products(
 ):
     q = select(ProfilByBranchView).limit(limit).offset(skip)
     return list((await db.scalars(q)).all())
+
+
+@router.get("/{id}", response_model=ProfilByBranchOut)
+async def get_product_by_id(
+    id: Annotated[int, Path(ge=0)], db: AsyncSession = Depends(deps.get_db)
+):
+    q = select(ProfilByBranchView).where(ProfilByBranchView.id == id)
+    return await db.scalar(q)
