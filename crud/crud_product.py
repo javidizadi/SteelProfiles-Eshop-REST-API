@@ -4,8 +4,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from crud.base import CRUDBase
+from models.category import Category
 from models.product import Product
-from models.sub_category import SubCategory
 from schemas.product import ProductCreate, ProductUpdate
 
 
@@ -14,7 +14,7 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         self,
         db: AsyncSession,
         *,
-        sub_category_id: Any | None = None,
+        category_id: Any | None = None,
         provider_id: Any | None = None,
         obj_in: ProductCreate
     ) -> Product:
@@ -23,8 +23,8 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         if provider_id is not None:
             obj["provider_id"] = provider_id
 
-        if sub_category_id is not None:
-            obj["sub_category_id"] = sub_category_id
+        if category_id is not None:
+            obj["category_id"] = category_id
 
         obj_db = Product(**obj)
 
@@ -40,8 +40,8 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
             id = await db.scalar(
                 select(Product.id)
                 .filter(Product.id == id)
-                .join(SubCategory)
-                .filter(SubCategory.is_active.__eq__(True))
+                .join(Category)
+                .filter(Category.is_active.__eq__(True))
             )
         return await super().get(db, id=id)
 
@@ -49,22 +49,22 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         self,
         db: AsyncSession,
         *,
-        active_sub_category: bool = False,
+        active_category: bool = False,
         provider_id: Any | None = None,
-        sub_category_id: Any | None = None,
+        category_id: Any | None = None,
         skip: int = 0,
         limit: int = 100
     ) -> List[Product]:
         q = select(Product).limit(limit).offset(skip)
 
-        if sub_category_id is not None:
-            q = q.filter(Product.sub_category_id == sub_category_id)
+        if category_id is not None:
+            q = q.filter(Product.category_id == category_id)
 
         if provider_id is not None:
             q = q.filter(Product.provider_id == provider_id)
 
-        if active_sub_category:
-            q = q.join(SubCategory).filter(SubCategory.is_active.__eq__(True))
+        if active_category:
+            q = q.join(Category).filter(Category.is_active.__eq__(True))
 
         return list((await db.scalars(q)).all())
 
@@ -73,7 +73,7 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         db: AsyncSession,
         *,
         new_provider_id: Any | None = None,
-        new_sub_category_id: Any | None = None,
+        new_category_id: Any | None = None,
         db_obj: Product,
         obj_in: Union[ProductUpdate, Dict[str, Any]]
     ) -> Product:
@@ -82,8 +82,8 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         if new_provider_id is not None:
             id_obj.update({"provider_id": new_provider_id})
 
-        if new_sub_category_id is not None:
-            id_obj.update({"sub_category_id": new_sub_category_id})
+        if new_category_id is not None:
+            id_obj.update({"category_id": new_category_id})
 
         if isinstance(obj_in, ProductUpdate):
             obj_update = obj_in.model_dump(exclude_unset=True)
