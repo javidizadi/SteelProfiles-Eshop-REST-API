@@ -31,7 +31,7 @@ class Settings(BaseSettings):
         case_sensitive = True
 
 
-_DB_URL = "**REMOVED**"
+_DB_URL = "**REMOVED**"  # noqa:E501
 _REDIS_BASE_URL = "**REMOVED**"
 
 settings = Settings(
@@ -59,7 +59,7 @@ settings = Settings(
     DEFAULT_JWT_EXP_MIN=500,
     MAX_UPLOAD_SIZE_MB=50,
     SMS_API_KEY=SecretStr(
-        secret_value="**REMOVED**"
+        secret_value="**REMOVED**"  # noqa:E501
     ),
     SMS_OTP_TEMPLATE_NAME="**REMOVED**",
 )
