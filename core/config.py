@@ -1,3 +1,5 @@
+from enum import Enum
+
 from pydantic import AnyHttpUrl, PostgresDsn, RedisDsn, SecretStr
 from pydantic_settings import BaseSettings
 
@@ -20,6 +22,13 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int
     SMS_API_KEY: SecretStr
     SMS_OTP_TEMPLATE_NAME: str
+
+    class CATEGORIES(Enum):
+        PROFIL_BY_BRANCH = 1
+        PROFIL_BY_LENGTH = 2
+
+    class Config:
+        case_sensitive = True
 
 
 _DB_URL = "**REMOVED**"
