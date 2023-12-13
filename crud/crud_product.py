@@ -34,14 +34,13 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         return obj_db
 
     async def get(
-        self, db: AsyncSession, *, is_active_fillter: bool = False, id: Any
+        self, db: AsyncSession, *, active_fillter: bool = True, id: Any
     ) -> Optional[Product]:
-        if is_active_fillter:
+        if active_fillter:
             id = await db.scalar(
                 select(Product.id)
                 .filter(Product.id == id)
-                .join(Category)
-                .filter(Category.is_active.__eq__(True))
+                .filter(Product.is_active.__eq__(True))
             )
         return await super().get(db, id=id)
 
@@ -49,7 +48,8 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         self,
         db: AsyncSession,
         *,
-        active_category: bool = False,
+        active_fillter: bool = True,
+        active_category_filtter: bool = False,
         provider_id: Any | None = None,
         category_id: Any | None = None,
         skip: int = 0,
@@ -63,8 +63,11 @@ class CRUDProduct(CRUDBase[Product, ProductCreate, ProductUpdate]):
         if provider_id is not None:
             q = q.filter(Product.provider_id == provider_id)
 
-        if active_category:
+        if active_category_filtter:
             q = q.join(Category).filter(Category.is_active.__eq__(True))
+
+        if active_fillter:
+            q = q.filter(Product.is_active.__eq__(True))
 
         return list((await db.scalars(q)).all())
 

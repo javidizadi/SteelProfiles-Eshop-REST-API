@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api import deps
+from models.product import Product
 from models.views.profil_view import ProfilByBranchView
 
 router = APIRouter()
@@ -28,7 +29,13 @@ async def get_products(
     skip: Annotated[int, Query(ge=0)] = 0,
     db: AsyncSession = Depends(deps.get_db),
 ):
-    q = select(ProfilByBranchView).limit(limit).offset(skip)
+    q = (
+        select(ProfilByBranchView)
+        .limit(limit)
+        .offset(skip)
+        .join(Product, ProfilByBranchView.product_id == Product.id)
+        .filter(Product.is_active.__eq__(True))
+    )
     return list((await db.scalars(q)).all())
 
 

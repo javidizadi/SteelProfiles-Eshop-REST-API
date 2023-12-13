@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import NUMERIC, ForeignKey, Integer, String
+from sqlalchemy import BOOLEAN, NUMERIC, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base, TimeAttr
@@ -21,6 +21,9 @@ class Product(Base, TimeAttr):
     )
     provider_id: Mapped[Optional[int]] = mapped_column(
         Integer, ForeignKey("provider.id", ondelete="SET NULL"), nullable=True
+    )
+    is_active: Mapped[bool] = mapped_column(
+        BOOLEAN, server_default="true", nullable=False
     )
 
     provider: Mapped["Provider"] = relationship(back_populates="products")
