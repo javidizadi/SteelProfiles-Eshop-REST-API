@@ -22,10 +22,8 @@ class Settings(BaseSettings):
     SMS_OTP_TEMPLATE_NAME: str
 
 
-_DB_URL = (
-    "**REMOVED**"
-)
-_REDIS_BASE_URL = "redis://:0Gh5JrtMoZgLGNAS0YgisX3d@barmanahan-redis:6379/"
+_DB_URL = "**REMOVED**"  # noqa:E501
+_REDIS_BASE_URL = "**REMOVED**"
 
 settings = Settings(
     PROJECT_NAME="**REMOVED**",
