@@ -122,7 +122,9 @@ async def get_count_of_sold_items(
     q = (
         select(func.sum(OrderItem.amount))
         .join(Product)
-        .filter(Product.category_id == settings.CATEGORIES.PROFIL_BY_BRANCH)
+        .filter(
+            Product.category_id == settings.CATEGORIES.PROFIL_BY_BRANCH.value
+        )
     )
 
     if product_id is not None:
