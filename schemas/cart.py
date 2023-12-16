@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 
 class CartItem(BaseModel):
+    category_id: int
     product_id: int
     amount: float
 

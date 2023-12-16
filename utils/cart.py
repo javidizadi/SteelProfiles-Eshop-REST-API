@@ -1,4 +1,6 @@
 from datetime import datetime, timedelta
+from json import dumps as json_dumps
+from json import loads as json_load_str
 from typing import Any
 
 from pydantic import RedisDsn
@@ -33,7 +35,7 @@ class CartService:
             user_id=user_id,
             updated_at=result["updated_at"],
             items=[
-                CartItem(product_id=get_product_id(key), amount=result[key])
+                get_cart_item_obj(result[key])
                 for key in result.keys()
                 if key != "updated_at"
             ],
@@ -53,19 +55,34 @@ class CartService:
         if not result:
             return None
 
-        return CartItem(product_id=product_id, amount=float(result))
+        item = get_cart_item_obj(json_str=result)
+        return CartItem(
+            product_id=product_id,
+            amount=item.amount,
+            category_id=item.category_id,
+        )
 
-    async def add_cart_item(self, user_id: Any, item: CartItemCreate) -> bool:
+    async def add_cart_item(
+        self,
+        user_id: Any,
+        category_id: int,
+        item: CartItemCreate,
+    ) -> CartItem | None:
         hash = cart_hash(user_id)
-        result = await self._client.hmset(  # type: ignore
+        await self._client.hmset(  # type: ignore
             hash,
             mapping={
-                cart_item_hash(item.product_id): item.amount,
+                cart_item_hash(item.product_id): get_cart_item_json(
+                    CartItem(
+                        **item.model_dump(exclude_unset=True),
+                        category_id=category_id,
+                    )
+                ),
                 "updated_at": datetime.utcnow().isoformat(),
             },
         )
         await self._client.expire(hash, _CART_DELETE_TIME)
-        return bool(result)
+        return await self.get_cart_item(user_id, product_id=item.product_id)
 
     async def rem_cart_item(self, user_id: Any, product_id: int) -> bool:
         return await self._client.hdel(  # type: ignore
@@ -73,17 +90,28 @@ class CartService:
         )
 
     async def update_cart_item(
-        self, user_id: Any, product_id: int, changed_item: CartItemUpdate
-    ) -> bool:
+        self,
+        user_id: Any,
+        product_id: int,
+        changed_item: CartItemUpdate,
+    ) -> CartItem | None:
+        current_item = await self.get_cart_item(
+            user_id=user_id, product_id=product_id
+        )
+        if not current_item:
+            return None
+
         return await self.add_cart_item(
             user_id,
+            category_id=current_item.category_id,
             item=CartItemCreate(
-                product_id=product_id, amount=changed_item.amount
+                product_id=product_id,
+                amount=changed_item.amount,
             ),
         )
 
     async def item_exists(self, user_id, product_id: int) -> bool:
-        return await self._client.hget(
+        return await self._client.hexists(
             cart_hash(user_id), cart_item_hash(product_id)
         )  # type: ignore
 
@@ -101,3 +129,14 @@ def cart_item_hash(product_id: int) -> str:
 
 def get_product_id(cart_item_hash: str) -> int:
     return int(cart_item_hash.replace("item-", ""))
+
+
+def get_cart_item_json(item: CartItem) -> str:
+    obj = item.model_dump(exclude_unset=True)
+    return json_dumps(obj)
+
+
+def get_cart_item_obj(json_str: str) -> CartItem:
+    print(json_str)
+    obj_dict = dict(json_load_str(json_str))
+    return CartItem(**obj_dict)
