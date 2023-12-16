@@ -2,11 +2,10 @@ from typing import Annotated, List
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api import deps
-from models.views.profil_view import ProfilByLengthView
+from crud import crud_profil_by_length_view
 
 router = APIRouter()
 
@@ -27,5 +26,6 @@ async def get_products(
     skip: Annotated[int, Query(ge=0)] = 0,
     db: AsyncSession = Depends(deps.get_db),
 ):
-    q = select(ProfilByLengthView).limit(limit).offset(skip)
-    return list((await db.scalars(q)).all())
+    return await crud_profil_by_length_view.profil_by_length.get_multi(
+        db=db, skip=skip, limit=limit
+    )

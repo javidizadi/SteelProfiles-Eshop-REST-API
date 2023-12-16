@@ -9,6 +9,5 @@ from .profil_specs_by_branch import *  # noqa
 from .profil_specs_by_length import *  # noqa
 from .provider import *  # noqa
 from .shipment_address import *  # noqa
-from .sub_category import *  # noqa
 from .token import *  # noqa
 from .user import *  # noqa

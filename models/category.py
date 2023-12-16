@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database.base_class import Base, TimeAttr
 
 if TYPE_CHECKING:
-    from .sub_category import SubCategory
+    from .product import Product
 
 
 class Category(Base, TimeAttr):
@@ -14,6 +14,4 @@ class Category(Base, TimeAttr):
     name: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
     is_active: Mapped[str] = mapped_column(Boolean, server_default="true")
 
-    sub_categories: Mapped[List["SubCategory"]] = relationship(
-        back_populates="category"
-    )
+    products: Mapped[List["Product"]] = relationship(back_populates="category")

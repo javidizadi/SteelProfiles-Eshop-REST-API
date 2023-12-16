@@ -21,7 +21,7 @@ class ProductUpdate(ProductBase):
 
 class ProductInDBBase(ProductBase):
     id: int
-    sub_category_id: int | None
+    category_id: int | None
     provider_id: int | None
 
     class Config:

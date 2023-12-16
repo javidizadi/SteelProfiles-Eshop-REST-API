@@ -5,13 +5,16 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import api.api_v1.api as api
 from core.config import settings
-from database.session import engine
+from database.session import AsyncSessionLocal, engine
+from init_app import initialize_app
 from utils.cart import cart_service
 from utils.otp import otp_db_service
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    async with AsyncSessionLocal.begin() as conn:
+        await initialize_app(conn)
     cart_service.connect()
     otp_db_service.connect()
     yield

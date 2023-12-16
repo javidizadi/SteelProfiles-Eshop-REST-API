@@ -7,9 +7,11 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api import deps
+from core.config import settings
 from crud import crud_product, crud_user
 from models.order import Order, Order_Status
 from models.order_item import OrderItem
+from models.product import Product
 
 router = APIRouter()
 
@@ -118,9 +120,11 @@ async def get_count_of_sold_items(
             )
 
     q = (
-        select(func.count("*"))
-        .select_from(OrderItem)
-        .filter(OrderItem.by_length.__eq__(False))
+        select(func.sum(OrderItem.amount))
+        .join(Product)
+        .filter(
+            Product.category_id == settings.CATEGORIES.PROFIL_BY_BRANCH.value
+        )
     )
 
     if product_id is not None:

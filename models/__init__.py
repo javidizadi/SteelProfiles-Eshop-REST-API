@@ -10,5 +10,4 @@ from .product import Product  # noqa
 from .profil_specs import ProfilSpecByBranch, ProfilSpecByLength  # noqa
 from .provider import Provider  # noqa
 from .shipment_address import ShipmentAddress  # noqa
-from .sub_category import SubCategory  # noqa
 from .user import User  # noqa
