@@ -31,9 +31,7 @@ async def get_active_products(
     """
     Get products
     """
-    result = await crud.product.get_multi(
-        db=db, active_sub_category=True, limit=limit, skip=offset
-    )
+    result = await crud.product.get_multi(db=db, limit=limit, skip=offset)
     return result
 
 
@@ -45,9 +43,7 @@ async def get_active_product_by_id(
     """
     Get a product by ID
     """
-    result = await crud.product.get(
-        db=db, id=product_id, is_active_fillter=True
-    )
+    result = await crud.product.get(db=db, id=product_id, active_fillter=True)
 
     if not result:
         raise PRODUCT_NOT_FOUND
@@ -59,11 +55,11 @@ async def get_active_product_by_id(
     "/",
     response_model=schemas.Product,
     dependencies=[Depends(deps.get_current_active_superuser)],
+    status_code=status.HTTP_201_CREATED,
 )
 async def create_product(
     product_in: schemas.ProductCreate,
     provider_id: Annotated[int | None, Body(gt=0)] = None,
-    sub_category_id: Annotated[int | None, Body(gt=0)] = None,
     db: AsyncSession = Depends(deps.get_db),
 ):
     """
@@ -71,7 +67,6 @@ async def create_product(
     """
     return await crud.product.create(
         db=db,
-        sub_category_id=sub_category_id,
         provider_id=provider_id,
         obj_in=product_in,
     )
@@ -90,7 +85,7 @@ async def patch_product(
     """
     Patch a product by ID
     """
-    product = await crud.product.get(db, id=product_id)
+    product = await crud.product.get(db, id=product_id, active_fillter=False)
     if not product:
         raise PRODUCT_NOT_FOUND
     return await crud.product.update(db=db, obj_in=product_in, db_obj=product)
@@ -108,7 +103,7 @@ async def delete_product(
     """
     Delete a product by ID
     """
-    product = await crud.product.get(db, id=product_id)
+    product = await crud.product.get(db, id=product_id, active_fillter=False)
     if not product:
         raise PRODUCT_NOT_FOUND
     return await crud.product.delete(db, id=product_id)

@@ -20,11 +20,6 @@ router = APIRouter()
 
 PROJECT_NAME = settings.PROJECT_NAME
 
-# TODO : TEMP for TEST
-# OTP_SMS_TEMPLATE = f"""
-# {PROJECT_NAME}
-# کد: otp_code
-# """
 OTP_SMS_TEMPLATE = """
 OTP: otp_code
 """
@@ -101,11 +96,10 @@ async def otp_request(
             detail="OTP code already sent.",
         )
     otp_code = await otp_db_service.generate_otp(body.phone)
-    sms_api.send(
-        phone=body.phone,
-        content=OTP_SMS_TEMPLATE.replace("otp_code", otp_code),
+    sms_api.send_sms(
+        receptors=body.phone,
+        message=OTP_SMS_TEMPLATE.replace("otp_code", otp_code),
     )
-    # TODO review after create API
     return "OTP code sent successfully."
 
 
