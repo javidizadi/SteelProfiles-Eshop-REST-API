@@ -1,15 +1,20 @@
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, Generic, List, Optional, TypeVar, Union
 
-from sqlalchemy import select
+from pydantic import BaseModel
+from sqlalchemy import insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+import schemas
 from crud.base import CRUDBase
 from models.order import Order
 from models.order_item import OrderItem
-from schemas.order_item import OrderItemCreate, OrderItemUpdate
+from schemas.order_item import OrderItemCreate
+
+T = TypeVar("T", bound=BaseModel)
 
 
-class CRUDOrderItem(CRUDBase[OrderItem, OrderItemCreate, OrderItemUpdate]):
+# Update operation on OrderItem is not available
+class CRUDOrderItem(CRUDBase[OrderItem, OrderItemCreate, T], Generic[T]):
     async def get(
         self, db: AsyncSession, *, order_id: Any | None = None, id: Any
     ) -> Optional[OrderItem]:
@@ -53,40 +58,32 @@ class CRUDOrderItem(CRUDBase[OrderItem, OrderItemCreate, OrderItemUpdate]):
         return list((await db.scalars(q)).all())
 
     async def create(
-        self,
-        db: AsyncSession,
-        *,
-        order_id: Any,
-        product_id: Any,
-        obj_in: OrderItemCreate
+        self, db: AsyncSession, *, obj_in: OrderItemCreate
     ) -> OrderItem:
-        obj = obj_in.model_dump()
-        obj.update({"order_id": order_id, "product_id": product_id})
+        obj = obj_in.model_dump(exclude_unset=True)
         obj_db = OrderItem(**obj)
         db.add(obj_db)
         await db.commit()
         await db.refresh(obj_db)
         return obj_db
 
+    async def create_multi(
+        self, db: AsyncSession, *, obj_in: List[schemas.OrderItemCreate]
+    ) -> List[OrderItem]:
+        db_obj_list = [obj.model_dump(exclude_unset=True) for obj in obj_in]
+        order_items = await db.scalars(
+            insert(OrderItem).returning(OrderItem), db_obj_list
+        )
+        return list(order_items.all())
+
     async def update(
         self,
         db: AsyncSession,
         *,
-        order_id: Any | None = None,
-        product_id: Any | None = None,
         db_obj: OrderItem,
-        obj_in: Union[OrderItemUpdate, Dict[str, Any]]
+        obj_in: Union[T, Dict[str, Any]]
     ) -> OrderItem:
-        if isinstance(obj_in, OrderItemUpdate):
-            obj_in = obj_in.model_dump(exclude_unset=True)
-
-        if product_id is not None:
-            obj_in["product_id"] = product_id
-
-        if order_id is not None:
-            obj_in["order_id"] = order_id
-
-        return await super().update(db, db_obj=db_obj, obj_in=obj_in)
+        raise NotImplementedError
 
 
 order_item = CRUDOrderItem(OrderItem)
