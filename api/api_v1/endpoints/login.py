@@ -1,6 +1,7 @@
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Depends, HTTPException, status
+from fastapi.concurrency import run_in_threadpool
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel
 from pydantic.fields import Field
@@ -96,7 +97,8 @@ async def otp_request(
             detail="OTP code already sent.",
         )
     otp_code = await otp_db_service.generate_otp(body.phone)
-    sms_api.send_sms(
+    await run_in_threadpool(
+        sms_api.send_sms,
         receptors=body.phone,
         message=OTP_SMS_TEMPLATE.replace("otp_code", otp_code),
     )
