@@ -1,5 +1,4 @@
 from contextlib import asynccontextmanager
-from os import path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,8 +10,6 @@ from init_app import initialize_app
 from utils.cart import cart_service
 from utils.otp import otp_db_service
 from utils.payment_gateway import payment_gateway_service
-
-PROJECT_ROOT = path.dirname(path.abspath(__file__))
 
 
 @asynccontextmanager

@@ -2,11 +2,10 @@ from enum import Enum
 from os import path
 from pathlib import Path
 
-from pydantic import (AnyHttpUrl, FilePath, HttpUrl, PostgresDsn, RedisDsn,
-                      SecretStr)
+from pydantic import AnyHttpUrl, HttpUrl, PostgresDsn, RedisDsn, SecretStr
 from pydantic_settings import BaseSettings
 
-from main import PROJECT_ROOT
+PROJECT_ROOT = Path(path.dirname(path.abspath(__file__))).parent.parent
 
 
 class Settings(BaseSettings):
