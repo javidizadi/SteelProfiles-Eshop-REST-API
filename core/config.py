@@ -29,7 +29,6 @@ class Settings(BaseSettings):
     PAYMENT_GATEWAY_REDIRECT_URL: HttpUrl
     PAYMENT_GATEWAY_MERCHANT_CODE: str
     PAYMENT_GATEWAY_TERMINAL_ID: str
-    PAYMENT_GATEWAY_PRIVATE_KEY_FILE_PATH: FilePath
 
     class CATEGORIES(Enum):
         PROFIL_BY_BRANCH = 1
@@ -75,7 +74,4 @@ settings = Settings(
     PAYMENT_GATEWAY_REDIRECT_URL=HttpUrl(url=""),
     PAYMENT_GATEWAY_TERMINAL_ID="**REMOVED**",
     PAYMENT_GATEWAY_MERCHANT_CODE="**REMOVED**",
-    PAYMENT_GATEWAY_PRIVATE_KEY_FILE_PATH=Path(
-        path.join(PROJECT_ROOT, "utils", "private_key.xml")
-    ),
 )

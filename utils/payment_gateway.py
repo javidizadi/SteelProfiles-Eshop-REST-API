@@ -35,12 +35,10 @@ class PaymentGatewayService:
         merchant_code: str,
         terminal_id: str,
         redirect_url: HttpUrl,
-        cert_file_path: str,
     ) -> None:
         self.merchant_code = merchant_code
         self.terminal_id = terminal_id
         self.redirect_url = redirect_url
-        self.cert_file_path = cert_file_path
 
     def initialize(self):
         pass
@@ -70,7 +68,6 @@ payment_gateway_service = PaymentGatewayService(
     redirect_url=settings.PAYMENT_GATEWAY_REDIRECT_URL,
     terminal_id=settings.PAYMENT_GATEWAY_TERMINAL_ID,
     merchant_code=settings.PAYMENT_GATEWAY_MERCHANT_CODE,
-    cert_file_path=settings.PAYMENT_GATEWAY_PRIVATE_KEY_FILE_PATH.__str__(),
 )
 
 
