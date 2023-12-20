@@ -71,7 +71,7 @@ settings = Settings(
         secret_value="**REMOVED**"  # noqa:E501
     ),
     SMS_OTP_TEMPLATE_NAME="**REMOVED**",
-    PAYMENT_GATEWAY_REDIRECT_URL=HttpUrl(url=""),
+    PAYMENT_GATEWAY_REDIRECT_URL=HttpUrl(url="**REMOVED**"),
     PAYMENT_GATEWAY_TERMINAL_ID="**REMOVED**",
     PAYMENT_GATEWAY_MERCHANT_CODE="**REMOVED**",
 )
