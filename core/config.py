@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     class Config:
         case_sensitive = True
 
+
 _DB_URL = "**REMOVED**"  # noqa:E501
 _REDIS_BASE_URL = "**REMOVED**"
 
