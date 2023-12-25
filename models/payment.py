@@ -35,11 +35,16 @@ class Payment(Base, TimeAttr):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
     ref_id: Mapped[Optional[str]] = mapped_column(CHAR(50), nullable=True)
+    shaparak_ref_id: Mapped[Optional[str]] = mapped_column(
+        CHAR(20), nullable=True
+    )
     amount: Mapped[float] = mapped_column(NUMERIC(30, 2), nullable=False)
     card_num_masked: Mapped[Optional[str]] = mapped_column(
-        CHAR(16), nullable=False
+        CHAR(16), nullable=True
     )
-    card_num_hash: Mapped[Optional[str]]
+    card_num_hash: Mapped[Optional[str]] = mapped_column(
+        CHAR(128), nullable=True
+    )
     status: Mapped[Payment_Status] = mapped_column(
         Enum(Payment_Status), server_default="Pending", nullable=False
     )

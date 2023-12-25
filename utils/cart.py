@@ -115,6 +115,18 @@ class CartService:
             cart_hash(user_id), cart_item_hash(product_id)
         )  # type: ignore
 
+    async def remove_item_from_all_carts(self, product_id: int) -> bool:
+        success = True
+        item_hash = cart_item_hash(product_id)
+        for hash in await self._client.keys():
+            if await self._client.hexists(
+                hash, item_hash  # type: ignore
+            ) and not await self._client.hdel(
+                hash, item_hash  # type: ignore
+            ):  # type: ignore
+                success = False
+        return success
+
 
 cart_service = CartService(settings.REDIS_CART_URL)
 
