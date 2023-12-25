@@ -39,9 +39,7 @@ class Settings(BaseSettings):
 
 
 _DB_URL = "**REMOVED**"  # noqa:E501
-_REDIS_BASE_URL = (
-    "redis://:euXITrr8gtnqZVJlvT7i6ePS@stagingnode.liara.cloud:32948/"
-)
+_REDIS_BASE_URL = "**REMOVED**"
 
 settings = Settings(
     PROJECT_NAME="**REMOVED**",
