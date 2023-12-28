@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import BOOLEAN, NUMERIC, ForeignKey, Integer, String
+from sqlalchemy import BOOLEAN, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base, TimeAttr
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 class Product(Base, TimeAttr):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     description: Mapped[Optional[str]] = mapped_column(String(600))
-    price_rial: Mapped[Optional[float]] = mapped_column(NUMERIC(20, 2))
+    price_rial: Mapped[Optional[int]] = mapped_column(Integer())
     category_id: Mapped[int] = mapped_column(
         Integer,
         ForeignKey("category.id", ondelete="SET NULL"),
