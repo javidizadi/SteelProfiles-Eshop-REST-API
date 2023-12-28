@@ -23,7 +23,7 @@ CREATE OR REPLACE VIEW profil_by_length_view (
    product_id,
    provider,
    description,
-   price_by_one_kg_rial,
+   price_each_m_rial,
    thickness_mm,
    length_cm,
    width_cm,
