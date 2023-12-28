@@ -1,7 +1,11 @@
 from enum import Enum
+from os import path
+from pathlib import Path
 
-from pydantic import AnyHttpUrl, PostgresDsn, RedisDsn, SecretStr
+from pydantic import AnyHttpUrl, HttpUrl, PostgresDsn, RedisDsn, SecretStr
 from pydantic_settings import BaseSettings
+
+PROJECT_ROOT = Path(path.dirname(path.abspath(__file__))).parent.parent
 
 
 class Settings(BaseSettings):
@@ -22,6 +26,9 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int
     SMS_API_KEY: SecretStr
     SMS_OTP_TEMPLATE_NAME: str
+    PAYMENT_GATEWAY_REDIRECT_URL: HttpUrl
+    PAYMENT_GATEWAY_MERCHANT_CODE: str
+    PAYMENT_GATEWAY_TERMINAL_ID: str
 
     class CATEGORIES(Enum):
         PROFIL_BY_BRANCH = 1
@@ -62,4 +69,7 @@ settings = Settings(
         secret_value="**REMOVED**"  # noqa:E501
     ),
     SMS_OTP_TEMPLATE_NAME="**REMOVED**",
+    PAYMENT_GATEWAY_REDIRECT_URL=HttpUrl(url="**REMOVED**"),
+    PAYMENT_GATEWAY_TERMINAL_ID="**REMOVED**",
+    PAYMENT_GATEWAY_MERCHANT_CODE="**REMOVED**",
 )

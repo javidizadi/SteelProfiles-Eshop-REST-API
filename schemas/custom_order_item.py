@@ -17,7 +17,7 @@ class CustomOrderItemBase(BaseModel):
     diameter_cm: float | None = None
     thickness_mm: float | None = None
     quantity: int | None = None
-    price_rial: float | None = None
+    price_rial: int | None = None
 
 
 class CustomOrderItemCreate(CustomOrderItemBase):
@@ -27,7 +27,7 @@ class CustomOrderItemCreate(CustomOrderItemBase):
     diameter_cm: Annotated[float | None, Field(ge=0)] = None
     thickness_mm: Annotated[float, Field(ge=0)]
     quantity: Annotated[int, Field(ge=0)]
-    price_rial: Annotated[float | None, Field(ge=0)] = None
+    price_rial: Annotated[int | None, Field(ge=0)] = None
 
 
 class CustomOrderItemUpdate(CustomOrderItemBase):
@@ -37,7 +37,7 @@ class CustomOrderItemUpdate(CustomOrderItemBase):
     diameter_cm: Annotated[float | None, Field(ge=0)] = None
     thickness_mm: Annotated[float | None, Field(ge=0)] = None
     quantity: Annotated[int | None, Field(ge=0)] = None
-    price_rial: Annotated[float | None, Field(ge=0)] = None
+    price_rial: Annotated[int | None, Field(ge=0)] = None
 
 
 class CustomOrderItemInDBBase(CustomOrderItemBase):

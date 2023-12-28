@@ -6,12 +6,12 @@ from pydantic import BaseModel, Field
 
 class OrderItemBase(BaseModel):
     amount: float
-    price_rial: float
+    price_rial: int
 
 
 class OrderItemCreate(OrderItemBase):
     amount: Annotated[float, Field(gt=0)]
-    price_rial: Annotated[float, Field(ge=0)]
+    price_rial: Annotated[int, Field(ge=0)]
     order_id: Annotated[int, Field(ge=0)]
     product_id: Annotated[int, Field(ge=0)]
 

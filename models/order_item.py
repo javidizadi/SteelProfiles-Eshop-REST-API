@@ -18,6 +18,6 @@ class OrderItem(Base, TimeAttr):
         ForeignKey("product.id", ondelete="SET NULL"), nullable=False
     )
     amount: Mapped[float] = mapped_column(NUMERIC(10, 2), nullable=False)
-    price_rial: Mapped[float] = mapped_column(NUMERIC(20, 2), nullable=False)
+    price_rial: Mapped[int] = mapped_column(Integer(), nullable=False)
 
     order: Mapped["Order"] = relationship(back_populates="order_items")

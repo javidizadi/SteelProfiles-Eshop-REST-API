@@ -1,6 +1,6 @@
 from typing import Optional
 
-from sqlalchemy import NUMERIC, String
+from sqlalchemy import NUMERIC, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database.base_class import Base
@@ -23,9 +23,7 @@ class ProfilByBranchView(Base, ProfilView):
     branch_mass_kg: Mapped[float] = mapped_column(
         NUMERIC(5, 2), nullable=False
     )
-    price_by_branch_rial: Mapped[Optional[float]] = mapped_column(
-        NUMERIC(20, 2)
-    )
+    price_by_branch_rial: Mapped[Optional[int]] = mapped_column(Integer())
 
 
 class ProfilByLengthView(Base, ProfilView):
@@ -33,4 +31,4 @@ class ProfilByLengthView(Base, ProfilView):
     linear_density_kg_m: Mapped[float] = mapped_column(
         NUMERIC(10, 2), nullable=False
     )
-    price_each_m_rial: Mapped[Optional[float]] = mapped_column(NUMERIC(20, 2))
+    price_each_m_rial: Mapped[Optional[int]] = mapped_column(Integer())

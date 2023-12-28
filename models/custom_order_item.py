@@ -28,6 +28,6 @@ class CustomOrderItem(Base, TimeAttr):
     diameter_cm: Mapped[Optional[float]] = mapped_column(NUMERIC(10, 2))
     tickness_mm: Mapped[float] = mapped_column(NUMERIC(5, 2), nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
-    price_rial: Mapped[Optional[float]] = mapped_column(NUMERIC(20, 2))
+    price_rial: Mapped[Optional[int]] = mapped_column(Integer())
 
     custom_order: Mapped["CustomOrder"] = Relationship(back_populates="items")
