@@ -15,7 +15,7 @@ class ProfilByBranchOut(BaseModel):
     length_cm: float
     width_cm: float
     thickness_mm: float
-    price_by_branch_rial: float | None
+    price_by_branch_rial: int | None
     branch_length_m: float
     branch_mass_kg: float
     provider: str

@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING, List, Optional
 
-from sqlalchemy import NUMERIC, Enum, ForeignKey, Integer, Text
+from sqlalchemy import Enum, ForeignKey, Integer, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base, TimeAttr
@@ -26,9 +26,7 @@ class CustomOrder(Base, TimeAttr):
     order_status: Mapped["Order_Status"] = mapped_column(
         Enum(Order_Status), nullable=False
     )
-    price_rial: Mapped[Optional[float]] = mapped_column(
-        NUMERIC(20, 2), nullable=True
-    )
+    price_rial: Mapped[Optional[int]] = mapped_column(Integer(), nullable=True)
 
     items: Mapped[List["CustomOrderItem"]] = relationship(
         back_populates="custom_order"
