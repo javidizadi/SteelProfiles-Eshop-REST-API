@@ -1,35 +1,38 @@
 from datetime import datetime
-from enum import Enum
 from typing import Annotated
-from uuid import UUID
 
-from pydantic import BaseModel, Field, PositiveInt
+from pydantic import BaseModel, Field
 
-
-class PaymentStatusEnum(str, Enum):
-    Pending = "Pending"
-    Success = "Success"
-    Failed = "Failed"
+from models.payment import Payment_Status
 
 
 class PaymentBase(BaseModel):
-    order_id: PositiveInt
-    authority_id: UUID
-    amount_rial: Annotated[int, Field(ge=0)]
-    ref_id: Annotated[str | None, Field(max_length=64)] = None
-    status_code: int
-    payment_status: PaymentStatusEnum
+    authority: str | None
+    price_rial: int | None
+    ref_id: str | None
+    status_code: int | None
+    status: Payment_Status | None
 
 
-class PaymentCreate(PaymentBase):
-    pass
+class PaymentCreate(BaseModel):
+    authority: Annotated[str, Field(max_length=40)]
+    price_rial: Annotated[int, Field(gt=0)]
+    description: Annotated[str, Field(max_length=500)]
 
 
-class PaymentUpdate(PaymentBase):
-    pass
+class PaymentUpdate(BaseModel):
+    ref_id: Annotated[str | None, Field(max_length=64)]
+    status_code: Annotated[int, Field()]
+    status: Annotated[Payment_Status, Field()]
+    card_num_masked: Annotated[str | None, Field(max_length=16)]
+    card_num_sha256: Annotated[str | None, Field(max_length=64)]
 
 
 class Payment(PaymentBase):
-    id: PositiveInt
+    id: int
+    user_id: int
     created_at: datetime
     updated_at: datetime
+
+    class Config:
+        from_attributes = True
