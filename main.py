@@ -9,7 +9,7 @@ from database.session import AsyncSessionLocal, engine
 from init_app import initialize_app
 from utils.cart import cart_service
 from utils.otp import otp_db_service
-from utils.payment_gateway import payment_gateway_service
+from utils.zarinpal import zarinpal_payment_gateway_service
 
 
 @asynccontextmanager
@@ -18,8 +18,9 @@ async def lifespan(app: FastAPI):
         await initialize_app(conn)
     cart_service.connect()
     otp_db_service.connect()
-    payment_gateway_service.initialize()
+    zarinpal_payment_gateway_service.init()
     yield
+    await zarinpal_payment_gateway_service.dispose()
     await otp_db_service.close()
     await cart_service.close()
     await engine.dispose()

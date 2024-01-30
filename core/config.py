@@ -26,9 +26,9 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int
     SMS_API_KEY: SecretStr
     SMS_OTP_TEMPLATE_NAME: str
-    PAYMENT_GATEWAY_REDIRECT_URL: HttpUrl
-    PAYMENT_GATEWAY_MERCHANT_CODE: str
-    PAYMENT_GATEWAY_TERMINAL_ID: str
+    PAYMENT_GATEWAY_CALLBACK_URL: HttpUrl
+    PAYMENT_GATEWAY_MERCHANT_ID: str
+    PAYMENT_CURRENCY: str
 
     class CATEGORIES(Enum):
         PROFIL_BY_BRANCH = 1
@@ -69,7 +69,9 @@ settings = Settings(
         secret_value="**REMOVED**"  # noqa:E501
     ),
     SMS_OTP_TEMPLATE_NAME="**REMOVED**",
-    PAYMENT_GATEWAY_REDIRECT_URL=HttpUrl(url="**REMOVED**"),
-    PAYMENT_GATEWAY_TERMINAL_ID="**REMOVED**",
-    PAYMENT_GATEWAY_MERCHANT_CODE="**REMOVED**",
+    PAYMENT_GATEWAY_CALLBACK_URL=HttpUrl(
+        url=""
+    ),  # TODO : EDIT after impl done
+    PAYMENT_GATEWAY_MERCHANT_ID="ed9092ce-b39b-4a73-8829-9e191400ba05",
+    PAYMENT_CURRENCY="IRR",
 )

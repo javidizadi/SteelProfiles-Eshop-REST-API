@@ -1,4 +1,6 @@
 aiofiles==23.2.1
+aiohttp[speedups]==3.9.1
+ujson==5.9.0
 alembic==1.12.1
 asyncpg==0.29.0 
 boto3==1.33.2
@@ -7,7 +9,6 @@ kavenegar==1.1.2
 passlib[argon2]==1.7.4
 psycopg2-binary==2.9.9
 pydantic==2.5.0
-pypep-pepco==0.1.0
 python-jose[cryptography]==3.3.0
 redis[hiredis]==5.0.1
 sqlalchemy[asyncio]==2.0.23
