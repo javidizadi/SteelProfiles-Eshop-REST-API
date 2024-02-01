@@ -19,15 +19,17 @@ class Payment_Status(EnumBase):
 order_payment = Table(
     "order_payment",
     Base.metadata,  # type: ignore
-    Column("payment_id", ForeignKey("payment.id")),
-    Column("order_id", ForeignKey("order.id")),
+    Column("payment_id", ForeignKey("payment.id", ondelete="CASCADE")),
+    Column("order_id", ForeignKey("order.id", ondelete="CASCADE")),
 )
 
 custom_order_payment = Table(
     "custom_order_payment",
     Base.metadata,  # type: ignore
-    Column("payment_id", ForeignKey("payment.id")),
-    Column("custom_order_id", ForeignKey("custom_order.id")),
+    Column("payment_id", ForeignKey("payment.id", ondelete="CASCADE")),
+    Column(
+        "custom_order_id", ForeignKey("custom_order.id", ondelete="CASCADE")
+    ),
 )
 
 
