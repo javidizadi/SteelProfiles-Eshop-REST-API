@@ -16,25 +16,6 @@ class Payment_Status(EnumBase):
     Error = "error"
 
 
-class PaymentAssociationTableBase:
-    payment_id: Mapped[int] = mapped_column(
-        ForeignKey("payment.id", ondelete="CASCADE"),
-        primary_key=True,
-    )
-
-
-class OrderPayment(PaymentAssociationTableBase, Base):
-    order_id: Mapped[int] = mapped_column(
-        ForeignKey("order.id", ondelete="CASCADE")
-    )
-
-
-class CustomOrderPayment(PaymentAssociationTableBase, Base):
-    custom_order_id: Mapped[int] = mapped_column(
-        ForeignKey("custom_order.id", ondelete="CASCADE")
-    )
-
-
 class Payment(Base, TimeAttr):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))

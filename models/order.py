@@ -8,6 +8,7 @@ from database.base_class import Base, TimeAttr
 
 if TYPE_CHECKING:
     from .order_item import OrderItem
+    from .payment import Payment
     from .shipment_address import ShipmentAddress
     from .user import User
 
@@ -21,6 +22,9 @@ class Order_Status(enum.Enum):
 class Order(Base, TimeAttr):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
+    payment_id: Mapped[int] = mapped_column(
+        ForeignKey("payment.id", ondelete="SET NULL"), nullable=True
+    )
     address_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey("shipment_address.id", ondelete="SET NULL"), nullable=True
     )
@@ -30,6 +34,7 @@ class Order(Base, TimeAttr):
         Enum(Order_Status), nullable=False
     )
 
+    payment: Mapped["Payment"] = relationship()
     order_items: Mapped[List["OrderItem"]] = relationship(
         back_populates="order"
     )

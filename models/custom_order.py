@@ -10,6 +10,7 @@ from .order import Order_Status
 if TYPE_CHECKING:
     from .attachment import CustomOrderAttachment
     from .custom_order_item import CustomOrderItem
+    from .payment import Payment
     from .shipment_address import ShipmentAddress
     from .user import User
 
@@ -17,6 +18,9 @@ if TYPE_CHECKING:
 class CustomOrder(Base, TimeAttr):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"), nullable=False)
+    payment_id: Mapped[int] = mapped_column(
+        ForeignKey("payment.id", ondelete="SET NULL"), nullable=True
+    )
     address_id: Mapped[int] = mapped_column(
         ForeignKey("shipment_address.id", ondelete="SET NULL"), nullable=True
     )
@@ -26,6 +30,7 @@ class CustomOrder(Base, TimeAttr):
     )
     price_rial: Mapped[Optional[int]] = mapped_column(Integer(), nullable=True)
 
+    payment: Mapped["Payment"] = relationship()
     items: Mapped[List["CustomOrderItem"]] = relationship(
         back_populates="custom_order"
     )
