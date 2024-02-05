@@ -1,13 +1,17 @@
-from typing import Any, List
+from typing import TYPE_CHECKING, List
 
 from sqlalchemy import insert, select, update
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from crud.base import CRUDBase
 from models import Payment, Payment_Status
 from models.custom_order import CustomOrder
 from models.order import Order
-from schemas.payment import PaymentCreate, PaymentUpdate
+
+if TYPE_CHECKING:
+    from sqlalchemy.ext.asyncio import AsyncSession
+
+    from database.base_class import Base
+    from schemas.payment import PaymentCreate, PaymentUpdate
 
 
 class CRUDPayment(CRUDBase[Payment, PaymentCreate, PaymentUpdate]):
@@ -91,7 +95,7 @@ class CRUDPayment(CRUDBase[Payment, PaymentCreate, PaymentUpdate]):
         db: AsyncSession,
         obj_in: PaymentCreate,
         parent_id: int,
-        parent_tbl: Any,
+        parent_tbl: type[Base],
         user_id: int,
     ) -> Payment:
         payment_table_values = obj_in.model_dump(exclude_unset=True)
