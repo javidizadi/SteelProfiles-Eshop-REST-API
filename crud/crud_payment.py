@@ -1,10 +1,12 @@
 from typing import Any, List
 
-from sqlalchemy import insert, select
+from sqlalchemy import insert, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from crud.base import CRUDBase
-from models import CustomOrderPayment, OrderPayment, Payment, Payment_Status
+from models import Payment, Payment_Status
+from models.custom_order import CustomOrder
+from models.order import Order
 from schemas.payment import PaymentCreate, PaymentUpdate
 
 
@@ -15,24 +17,23 @@ class CRUDPayment(CRUDBase[Payment, PaymentCreate, PaymentUpdate]):
         *,
         skip: int = 0,
         limit: int = 100,
-        order_id: int | None = None,
-        custom_order_id: int | None = None,
         payment_status: Payment_Status | None = None,
         min_price_rial: int | None = None,
         max_price_rial: int | None = None,
         user_id: int | None = None,
+        order_id: int | None = None,
+        custom_order_id: int | None = None,
     ) -> List[Payment]:
         q = select(Payment).limit(limit).offset(skip)
 
         if order_id is not None:
-            q = q.join(
-                OrderPayment, Payment.id == OrderPayment.payment_id
-            ).filter(OrderPayment.order_id == order_id)
+            q = q.join(Order, Order.payment_id == Payment.id).filter(
+                Order.id.__eq__(order_id)
+            )
         elif custom_order_id is not None:
             q = q.join(
-                CustomOrderPayment,
-                Payment.id == CustomOrderPayment.payment_id,
-            ).filter(CustomOrderPayment.custom_order_id == custom_order_id)
+                CustomOrder, CustomOrder.payment_id == Payment.id
+            ).filter(CustomOrder.id.__eq__(custom_order_id))
 
         if min_price_rial is not None:
             q = q.filter(Payment.price_rial.__ge__(min_price_rial))
@@ -64,8 +65,8 @@ class CRUDPayment(CRUDBase[Payment, PaymentCreate, PaymentUpdate]):
         return await self.__create_payment(
             db,
             obj_in=obj_in,
-            association_table=OrderPayment,
             parent_id=order_id,
+            parent_tbl=Order,
             user_id=user_id,
         )
 
@@ -80,8 +81,8 @@ class CRUDPayment(CRUDBase[Payment, PaymentCreate, PaymentUpdate]):
         return await self.__create_payment(
             db,
             obj_in=obj_in,
-            association_table=CustomOrderPayment,
             parent_id=custom_order_id,
+            parent_tbl=CustomOrder,
             user_id=user_id,
         )
 
@@ -89,8 +90,8 @@ class CRUDPayment(CRUDBase[Payment, PaymentCreate, PaymentUpdate]):
         self,
         db: AsyncSession,
         obj_in: PaymentCreate,
-        association_table: Any,
         parent_id: int,
+        parent_tbl: Any,
         user_id: int,
     ) -> Payment:
         payment_table_values = obj_in.model_dump(exclude_unset=True)
@@ -100,83 +101,25 @@ class CRUDPayment(CRUDBase[Payment, PaymentCreate, PaymentUpdate]):
             insert(Payment).values(payment_table_values).returning(Payment.id)
         ).cte()
 
-        match association_table.__name__:
-            case OrderPayment.__name__:
-                parent_id_property_name = OrderPayment.order_id.key
-            case CustomOrderPayment.__name__:
-                parent_id_property_name = (
-                    CustomOrderPayment.custom_order_id.key
-                )
-            case _:
-                raise NotImplementedError(
-                    "This association table isn't defined."
-                )
-
-        insert_into_association_tbl_q = (
-            insert(association_table)
-            .values(
-                payment_id=select(payment_insert_q),
-                **{parent_id_property_name: parent_id},
-            )
+        parent_tbl_update_q = (
+            update(parent_tbl)
+            .where(getattr(parent_tbl, "id").__eq__(parent_id))
+            .values(payment_id=select(payment_insert_q))
             .returning(select(payment_insert_q).scalar_subquery())
         )
 
-        created_payment_record_id = await db.scalar(
-            insert_into_association_tbl_q
-        )
-        await db.commit()
+        created_payment_record_id = await db.scalar(parent_tbl_update_q)
 
-        payment_db_obj = await super().get(db, id=created_payment_record_id)
+        payment_db_obj = await db.scalar(
+            select(Payment).where(Payment.id.__eq__(created_payment_record_id))
+        )
         if not payment_db_obj:
+            await db.rollback()
             raise Exception("Failed to return payment record.")
 
+        await db.commit()
+
         return payment_db_obj
-
-    async def check_pending_payment_for_order(
-        self,
-        db: AsyncSession,
-        order_id: int,
-    ) -> bool:
-        return await self.__check_pending_payment(
-            db, association_table=OrderPayment, id=order_id
-        )
-
-    async def check_pending_payment_for_custom_order(
-        self,
-        db: AsyncSession,
-        custom_order_id: int,
-    ) -> bool:
-        return await self.__check_pending_payment(
-            db, association_table=CustomOrderPayment, id=custom_order_id
-        )
-
-    async def __check_pending_payment(
-        self, db: AsyncSession, association_table: Any, id: int
-    ) -> bool:
-        match association_table.__name__:
-            case OrderPayment.__name__:
-                parent_id_property_name = OrderPayment.order_id.key
-            case CustomOrderPayment.__name__:
-                parent_id_property_name = (
-                    CustomOrderPayment.custom_order_id.key
-                )
-            case _:
-                raise NotImplementedError(
-                    "This association table isn't defined."
-                )
-
-        q = (
-            select(Payment.status)
-            .select_from(association_table)
-            .join(Payment, Payment.id == association_table.payment_id)
-            .where(
-                getattr(association_table, parent_id_property_name)
-                .__eq__(id)
-                .__and__(Payment.status.__eq__(Payment_Status.Pending))
-            )
-        )
-
-        return await db.scalar(q) is not None
 
 
 payment = CRUDPayment(Payment)
