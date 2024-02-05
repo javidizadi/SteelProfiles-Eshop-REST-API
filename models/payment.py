@@ -1,7 +1,7 @@
 from enum import Enum as EnumBase
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import CHAR, Column, Enum, ForeignKey, Integer, String, Table
+from sqlalchemy import CHAR, Enum, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base, TimeAttr
@@ -13,24 +13,26 @@ if TYPE_CHECKING:
 class Payment_Status(EnumBase):
     Pending = "pending"
     Done = "done"
-    Error = "Error"
+    Error = "error"
 
 
-order_payment = Table(
-    "order_payment",
-    Base.metadata,  # type: ignore
-    Column("payment_id", ForeignKey("payment.id", ondelete="CASCADE")),
-    Column("order_id", ForeignKey("order.id", ondelete="CASCADE")),
-)
+class PaymentAssociationTableBase:
+    payment_id: Mapped[int] = mapped_column(
+        ForeignKey("payment.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
 
-custom_order_payment = Table(
-    "custom_order_payment",
-    Base.metadata,  # type: ignore
-    Column("payment_id", ForeignKey("payment.id", ondelete="CASCADE")),
-    Column(
-        "custom_order_id", ForeignKey("custom_order.id", ondelete="CASCADE")
-    ),
-)
+
+class OrderPayment(PaymentAssociationTableBase, Base):
+    order_id: Mapped[int] = mapped_column(
+        ForeignKey("order.id", ondelete="CASCADE")
+    )
+
+
+class CustomOrderPayment(PaymentAssociationTableBase, Base):
+    custom_order_id: Mapped[int] = mapped_column(
+        ForeignKey("custom_order.id", ondelete="CASCADE")
+    )
 
 
 class Payment(Base, TimeAttr):

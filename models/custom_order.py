@@ -4,14 +4,12 @@ from sqlalchemy import Enum, ForeignKey, Integer, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base, TimeAttr
-from models.payment import custom_order_payment
 
 from .order import Order_Status
 
 if TYPE_CHECKING:
     from .attachment import CustomOrderAttachment
     from .custom_order_item import CustomOrderItem
-    from .payment import Payment
     from .shipment_address import ShipmentAddress
     from .user import User
 
@@ -36,6 +34,3 @@ class CustomOrder(Base, TimeAttr):
     ] = relationship(back_populates="custom_order")
     user: Mapped["User"] = relationship(back_populates="custom_orders")
     address: Mapped["ShipmentAddress"] = relationship()
-    payments: Mapped[List["Payment"]] = relationship(
-        secondary=custom_order_payment
-    )
