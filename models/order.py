@@ -14,9 +14,10 @@ if TYPE_CHECKING:
 
 
 class Order_Status(enum.Enum):
-    Delivered = "Delivered"
-    Pending = "Pending"
-    Canceled = "Canceled"
+    Paid = "paid"
+    NotPaid = "notpaid"
+    WaitForConfirm = "waitforconfirm"
+    Canceled = "canceled"
 
 
 class Order(Base, TimeAttr):
@@ -40,3 +41,4 @@ class Order(Base, TimeAttr):
     )
     user: Mapped["User"] = relationship(back_populates="orders")
     address: Mapped["ShipmentAddress"] = relationship()
+
