@@ -1,17 +1,14 @@
-from typing import TYPE_CHECKING, List
+from typing import List
 
 from sqlalchemy import insert, select, update
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from crud.base import CRUDBase
+from database.base_class import Base
 from models import Payment, Payment_Status
 from models.custom_order import CustomOrder
 from models.order import Order
-
-if TYPE_CHECKING:
-    from sqlalchemy.ext.asyncio import AsyncSession
-
-    from database.base_class import Base
-    from schemas.payment import PaymentCreate, PaymentUpdate
+from schemas.payment import PaymentCreate, PaymentUpdate
 
 
 class CRUDPayment(CRUDBase[Payment, PaymentCreate, PaymentUpdate]):
