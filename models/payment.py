@@ -19,7 +19,9 @@ class Payment_Status(EnumBase):
 class Payment(Base, TimeAttr):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
-    authority: Mapped[str] = mapped_column(CHAR(50), nullable=False)
+    authority: Mapped[str] = mapped_column(
+        String(50), nullable=False, unique=True
+    )
     ref_id: Mapped[Optional[str]] = mapped_column(CHAR(64), nullable=True)
     price_rial: Mapped[int] = mapped_column(Integer(), nullable=False)
     description: Mapped[str] = mapped_column(String(500), nullable=False)
