@@ -15,7 +15,7 @@ class ProfilByLengthOut(BaseModel):
     length_cm: float
     width_cm: float
     thickness_mm: float
-    price_each_m_rial: float | None
+    price_each_m_rial: int | None
     linear_density_kg_m: float
     provider: str
 

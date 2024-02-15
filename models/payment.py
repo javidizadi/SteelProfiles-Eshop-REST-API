@@ -1,7 +1,7 @@
 from enum import Enum as EnumBase
 from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import CHAR, NUMERIC, Column, Enum, ForeignKey, Table
+from sqlalchemy import CHAR, Column, Enum, ForeignKey, Integer, Table
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base_class import Base, TimeAttr
@@ -38,7 +38,7 @@ class Payment(Base, TimeAttr):
     shaparak_ref_id: Mapped[Optional[str]] = mapped_column(
         CHAR(20), nullable=True
     )
-    amount: Mapped[float] = mapped_column(NUMERIC(30, 2), nullable=False)
+    amount: Mapped[int] = mapped_column(Integer(), nullable=False)
     card_num_masked: Mapped[Optional[str]] = mapped_column(
         CHAR(16), nullable=True
     )
