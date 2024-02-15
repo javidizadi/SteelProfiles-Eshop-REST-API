@@ -41,4 +41,3 @@ class Order(Base, TimeAttr):
     )
     user: Mapped["User"] = relationship(back_populates="orders")
     address: Mapped["ShipmentAddress"] = relationship()
-
