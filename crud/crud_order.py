@@ -1,10 +1,11 @@
 from typing import Any, Dict, List, Optional, Union
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.sql import select
+from sqlalchemy.sql import case, select
 
 from crud.base import CRUDBase
-from models.order import Order
+from models.order import Order, Order_Status
+from models.payment import Payment, Payment_Status
 from schemas.order import OrderCreate, OrderUpdate
 
 
@@ -68,6 +69,36 @@ class CRUDOrder(CRUDBase[Order, OrderCreate, OrderUpdate]):
         if new_address_id is not None:
             obj_in["address_id"] = new_address_id
         return await super().update(db, db_obj=db_obj, obj_in=obj_in)
+
+    # check the order payable
+    # (order_status, amount not null, begin still not paid , or failed payment)
+    # TODO behaviour for pending payments!
+    async def is_payable(
+        self, db: AsyncSession, order_id: int, user_id: Any
+    ) -> bool:
+        check_order_payable_query = (
+            select(Order.id)
+            .filter(Order.id.__eq__(order_id))
+            .filter(Order.user_id.__eq__(user_id))
+            .filter(Order.total_price_rial.is_not(None))
+            .filter(Order.order_status.__eq__(Order_Status.NotPaid))
+            .as_scalar()
+            .cte()
+        )
+
+        q = select(
+            case(
+                (
+                    select(check_order_payable_query).as_scalar().is_(None),
+                    -1,
+                ),
+                else_=select(Payment.id)
+                .join(Order, Order.payment_id.__eq__(Payment.id))
+                .filter(Order.id.__eq__(select(check_order_payable_query)))
+                .filter(Payment.status.__eq__(Payment_Status.Done)),
+            )
+        )
+        return await db.scalar(q) is None
 
 
 order = CRUDOrder(Order)
