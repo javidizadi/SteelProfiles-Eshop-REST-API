@@ -1,7 +1,8 @@
+from datetime import timedelta
 from typing import Any, Dict, List, Optional, Union
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.sql import case, select
+from sqlalchemy.sql import and_, case, func, or_, select
 
 from crud.base import CRUDBase
 from models.order import Order, Order_Status
@@ -71,8 +72,9 @@ class CRUDOrder(CRUDBase[Order, OrderCreate, OrderUpdate]):
         return await super().update(db, db_obj=db_obj, obj_in=obj_in)
 
     # check the order payable
-    # (order_status, amount not null, begin still not paid , or failed payment)
-    # TODO behaviour for pending payments!
+    # order_status is Notpaid, total price not null
+    # order begin still not paid or failed payment
+    # not exists pending payment with creation time under 15 minutes
     async def is_payable(
         self, db: AsyncSession, order_id: int, user_id: Any
     ) -> bool:
@@ -92,10 +94,29 @@ class CRUDOrder(CRUDBase[Order, OrderCreate, OrderUpdate]):
                     select(check_order_payable_query).as_scalar().is_(None),
                     -1,
                 ),
-                else_=select(Payment.id)
-                .join(Order, Order.payment_id.__eq__(Payment.id))
-                .filter(Order.id.__eq__(select(check_order_payable_query)))
-                .filter(Payment.status.__eq__(Payment_Status.Done)),
+                else_=(
+                    select(Payment.id)
+                    .join(Order, Order.payment_id.__eq__(Payment.id))
+                    .filter(
+                        Order.id.__eq__(
+                            select(check_order_payable_query).as_scalar()
+                        )
+                    )
+                    .filter(
+                        or_(
+                            Payment.status.__eq__(Payment_Status.Done),
+                            and_(
+                                Payment.status.__eq__(Payment_Status.Pending),
+                                select(
+                                    func.now()
+                                    - select(Payment.updated_at).as_scalar()
+                                )
+                                .as_scalar()
+                                .__lt__(timedelta(minutes=15)),
+                            ),
+                        )
+                    ),
+                ),
             )
         )
         return await db.scalar(q) is None
