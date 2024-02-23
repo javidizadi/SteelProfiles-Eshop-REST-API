@@ -50,6 +50,13 @@ class CRUDPayment(CRUDBase[Payment, PaymentCreate, PaymentUpdate]):
 
         return list((await db.scalars(q)).all())
 
+    async def get_by_authority(
+        self, db: AsyncSession, authority: str
+    ) -> Payment | None:
+        return await db.scalar(
+            select(Payment).where(Payment.authority.__eq__(authority))
+        )
+
     async def create(
         self, db: AsyncSession, *, obj_in: PaymentCreate
     ) -> Payment:
